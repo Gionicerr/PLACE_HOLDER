@@ -1,6 +1,10 @@
 import unittest
+from argparse import Namespace
 from copy import deepcopy
-from experiments.improve_student import build_candidates, choose, required_max_length
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from experiments.improve_student import build_candidates, choose, required_max_length, train_candidate
 from protocol import user_prompt
 
 
@@ -15,6 +19,32 @@ def fixture():
 
 
 class ImprovementTests(unittest.TestCase):
+    def test_trainer_subprocess_artifact_receipt_and_resume(self):
+        def fake_trainer(command, **kwargs):
+            self.assertTrue(kwargs["check"])
+            output = Path(command[command.index("--output-dir") + 1])
+            for relative in ("adapter/adapter_model.safetensors", "adapter/adapter_config.json",
+                             "trainer_state.json", "run_results.json", "run_config.json"):
+                file = output / relative
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text("fixture", encoding="utf-8")
+
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            output = Path(tmp)
+            (output / "cleanA").mkdir()
+            args = Namespace(output=output, device="cpu", threads=2)
+            manifest = {"max_length": {"cleanA": 640}}
+            with patch("experiments.improve_student.subprocess.run", side_effect=fake_trainer) as runner:
+                adapter = train_candidate(args, "cleanA", manifest)
+                self.assertTrue((adapter / "adapter_model.safetensors").exists())
+                self.assertTrue((output / "cleanA/training_complete.json").exists())
+                self.assertIn("--cpu", runner.call_args.args[0])
+                self.assertEqual(train_candidate(args, "cleanA", manifest), adapter)
+                runner.assert_called_once()
+                (adapter / "adapter_model.safetensors").write_text("changed", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "changed training artifacts"):
+                    train_candidate(args, "cleanA", manifest)
+
     def test_recompute_correctness_and_drop_truncated_targets(self):
         sources, rows = fixture()
         rows["A"][0]["response"] = "Wrong arithmetic.\n#### 5"
