@@ -1,0 +1,196 @@
+{
+  "scope": "Post-run integrity audit only; no test-example-driven tuning; no additional model generation",
+  "audited_utc": "2026-11-29T15:39:24.603955+00:00",
+  "source_code_commit": "6c1ff0d5c1f885992e6555db988226a53ed450cc",
+  "original_A123_text_artifact_commit": "f06e1a2db208f69d69608f9c38018f9cc15a2e1d",
+  "archive": {
+    "path": "runs/imports/improvement-text.zip",
+    "bytes": 496154,
+    "sha256": "518b877ae33ade29420223d365fbffdaf89936293988cf0d2980ef2f181e95a4",
+    "members_verified": 53
+  },
+  "checks": {
+    "source_code_hashes": true,
+    "all_split_hashes": true,
+    "split_IDs_disjoint": true,
+    "raw_teacher_hashes": true,
+    "exact_candidate_rows_reconstructed_from_TRAIN": true,
+    "strict_correct_finished_teacher_responses": true,
+    "shortest_student_tokenized_response_and_teacher_tiebreak": true,
+    "complete_chat_token_lengths": true,
+    "native_chat_matches_team_prompt_for_all_1350_sources": true,
+    "training_configs_steps_counts": true,
+    "all_recorded_predictions_strictly_rescored": true,
+    "all_prediction_source_identities": true,
+    "all_aggregate_metrics_equal": true,
+    "input_run_selection_manifest_chain": true,
+    "validation_selection_rule_and_winner": true,
+    "evaluation_adapter_hash_identity": true,
+    "original_and_new_baseline_predictions_byte_equal": true,
+    "archive_extracted_copied_bytes": true,
+    "available_training_receipt_hashes": true,
+    "tokenizer_recovery_exact_receipt_bytes": true
+  },
+  "predictions_recomputed": 1000,
+  "additional_original_A123_predictions_recomputed": 200,
+  "source_splits": {
+    "train": {
+      "count": 1000,
+      "sha256": "9ccdd23c6ca96c67c9afbeb18f6b3cd0ec042da875b089dc55773f0df5df69da"
+    },
+    "validation": {
+      "count": 150,
+      "sha256": "335de84f2e6804b806bf2e92dbd0fe07effdaeeac0b35454cbc0df510592b797"
+    },
+    "test": {
+      "count": 200,
+      "sha256": "d615995981e42a14e132cba14974637668c6344a356fee953584b658225fe138"
+    }
+  },
+  "tokenizer_sha256": "962b8d8c521fefa934665afddae177326e974ddd6a26e69ff31ad6bccbb5593b",
+  "training": {
+    "cleanA": {
+      "samples": 355,
+      "source_teacher_counts": {
+        "A": 355
+      },
+      "complete_sequences_checked": 505,
+      "longest_complete_sequence": 363,
+      "max_length": 512,
+      "epochs": 3.0,
+      "optimizer_steps": 69,
+      "train_time_seconds": 222.09722818299997,
+      "train_time_minutes": 3.701620469716666,
+      "peak_cuda_memory_allocated_bytes": 5284339200,
+      "peak_cuda_memory_allocated_gib": 4.921424388885498
+    },
+    "verifiedMix": {
+      "samples": 805,
+      "source_teacher_counts": {
+        "A": 166,
+        "B": 183,
+        "C": 456
+      },
+      "complete_sequences_checked": 955,
+      "longest_complete_sequence": 390,
+      "max_length": 512,
+      "epochs": 3.0,
+      "optimizer_steps": 153,
+      "train_time_seconds": 530.0922663400006,
+      "train_time_minutes": 8.834871105666677,
+      "peak_cuda_memory_allocated_bytes": 5543896064,
+      "peak_cuda_memory_allocated_gib": 5.163155555725098
+    }
+  },
+  "recomputed": {
+    "validation": {
+      "baseline": {
+        "n": 150,
+        "correct": 1,
+        "accuracy": 0.006666666666666667,
+        "invalid": 149,
+        "invalid_format_rate": 0.9933333333333333
+      },
+      "originalA123": {
+        "n": 150,
+        "correct": 56,
+        "accuracy": 0.37333333333333335,
+        "invalid": 68,
+        "invalid_format_rate": 0.4533333333333333
+      },
+      "cleanA": {
+        "n": 150,
+        "correct": 73,
+        "accuracy": 0.4866666666666667,
+        "invalid": 30,
+        "invalid_format_rate": 0.2
+      },
+      "verifiedMix": {
+        "n": 150,
+        "correct": 89,
+        "accuracy": 0.5933333333333334,
+        "invalid": 11,
+        "invalid_format_rate": 0.07333333333333333
+      }
+    },
+    "test": {
+      "baseline": {
+        "n": 200,
+        "correct": 0,
+        "accuracy": 0.0,
+        "invalid": 199,
+        "invalid_format_rate": 0.995
+      },
+      "verifiedMix": {
+        "n": 200,
+        "correct": 72,
+        "accuracy": 0.36,
+        "invalid": 22,
+        "invalid_format_rate": 0.11
+      }
+    }
+  },
+  "original_A123_test": {
+    "n": 200,
+    "correct": 47,
+    "accuracy": 0.235,
+    "invalid": 115,
+    "invalid_format_rate": 0.575
+  },
+  "comparison": {
+    "additional_correct": 25,
+    "accuracy_gain_percentage_points": 12.5,
+    "relative_accuracy_gain_percent": 53.191489361702125,
+    "invalid_reduction_count": 93,
+    "validation_minus_test_accuracy_percentage_points": 23.33333333333334
+  },
+  "training_receipt_files_verified": {
+    "cleanA": [
+      "adapter/README.md",
+      "adapter/adapter_config.json",
+      "adapter/added_tokens.json",
+      "adapter/chat_template.jinja",
+      "adapter/merges.txt",
+      "adapter/special_tokens_map.json",
+      "adapter/tokenizer.json",
+      "adapter/tokenizer_config.json",
+      "adapter/training_args.bin",
+      "adapter/vocab.json",
+      "all_results.json",
+      "run_config.json",
+      "run_results.json",
+      "trainer_state.json"
+    ],
+    "verifiedMix": [
+      "adapter/README.md",
+      "adapter/adapter_config.json",
+      "adapter/added_tokens.json",
+      "adapter/chat_template.jinja",
+      "adapter/merges.txt",
+      "adapter/special_tokens_map.json",
+      "adapter/tokenizer.json",
+      "adapter/tokenizer_config.json",
+      "adapter/training_args.bin",
+      "adapter/vocab.json",
+      "all_results.json",
+      "run_config.json",
+      "run_results.json",
+      "trainer_state.json"
+    ]
+  },
+  "training_receipt_files_pending": {
+    "cleanA": [
+      "adapter/adapter_model.safetensors"
+    ],
+    "verifiedMix": [
+      "adapter/adapter_model.safetensors"
+    ]
+  },
+  "limitations": [
+    "The known original 200-example test split was reused; this is not a fresh holdout.",
+    "Training and model selection use the fixed TRAIN and validation splits; the audit only rescored saved test outputs.",
+    "Winner is a separately trained mixed-teacher Student, not an A-only A123 replacement.",
+    "Model weights are still pending transfer; receipt hashes and evaluation identities alone do not verify local tensor bytes.",
+    "59.3% validation versus 36.0% test remains a substantial gap."
+  ]
+}

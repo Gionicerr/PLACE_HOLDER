@@ -1,0 +1,60 @@
+{
+  "scope": "Final complete transfer audit; supersedes only the pending weight status in the earlier verification.json",
+  "verified_utc": "2026-11-29T15:55:36.722617+00:00",
+  "source_weights_archive": {
+    "path": "runs/imports/improvement-weights.zip",
+    "bytes": 32652686,
+    "sha256": "2352b2abc7b8ba857afaab42e12894765fdd6698236119b52a474f7885b78dec",
+    "sha256_verified": true
+  },
+  "original_text_archive_members_reverified": 53,
+  "preexisting_text_and_tokenizer_files_reverified": 59,
+  "all_training_receipts": {
+    "cleanA": {
+      "expected_files": 15,
+      "verified_files": 15,
+      "all_sha256_match": true
+    },
+    "verifiedMix": {
+      "expected_files": 15,
+      "verified_files": 15,
+      "all_sha256_match": true
+    }
+  },
+  "weights": {
+    "cleanA": {
+      "path": "cleanA/training/adapter/adapter_model.safetensors",
+      "bytes": 17640136,
+      "sha256": "d38f9403bf2a75013baac30a29ec345bdff9d2e51d14d430dfd5974742a9e01b",
+      "source_and_destination_bytes_equal": true,
+      "git_blob_sha1": "14981cf9a2f0f65edbc01da210056b402ded5da2",
+      "tensor_count": 336,
+      "trainable_parameters": 4399104,
+      "dtype": "F32",
+      "rank": 8,
+      "all_values_finite": true,
+      "data_offsets_complete_nonoverlapping": true,
+      "adapter_configuration_matches": true,
+      "tensor_names_sha256": "b4fe709dfe7b582ca15105aeb61130f3a52861fea368741e38e605251e8b091c"
+    },
+    "verifiedMix": {
+      "path": "verifiedMix/training/adapter/adapter_model.safetensors",
+      "bytes": 17640136,
+      "sha256": "8d72e71cf1d953cae710942f9bc32c7365540ccefa6cadfe4d16e2e3631e93c4",
+      "source_and_destination_bytes_equal": true,
+      "git_blob_sha1": "2ec558b9bb0657ccf4f9a1e58acf2d713c9f2b7a",
+      "tensor_count": 336,
+      "trainable_parameters": 4399104,
+      "dtype": "F32",
+      "rank": 8,
+      "all_values_finite": true,
+      "data_offsets_complete_nonoverlapping": true,
+      "adapter_configuration_matches": true,
+      "tensor_names_sha256": "b4fe709dfe7b582ca15105aeb61130f3a52861fea368741e38e605251e8b091c"
+    }
+  },
+  "all_runtime_artifacts_available": true,
+  "runtime_artifact_files": 61,
+  "earlier_metric_and_training_audit": "verification.json",
+  "pending": []
+}

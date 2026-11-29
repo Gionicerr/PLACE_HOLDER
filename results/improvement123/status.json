@@ -1,0 +1,12 @@
+{
+  "phase": "completed",
+  "utc": "2026-11-29T15:27:49.633512+00:00",
+  "selected_model": "verifiedMix",
+  "student": {
+    "n": 200,
+    "correct": 72,
+    "accuracy": 0.36,
+    "invalid": 22,
+    "invalid_format_rate": 0.11
+  }
+}

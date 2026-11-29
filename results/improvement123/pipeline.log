@@ -1,0 +1,191 @@
+{"phase": "prepared", "samples": {"cleanA": 355, "verifiedMix": 805}, "max_length": {"cleanA": 512, "verifiedMix": 512}, "audit": {"A": {"strict_correct_complete": 355, "excluded_length": 251, "excluded_wrong_or_invalid": 394}, "B": {"strict_correct_complete": 621, "excluded_length": 270, "excluded_wrong_or_invalid": 109}, "C": {"strict_correct_complete": 568, "excluded_length": 76, "excluded_wrong_or_invalid": 356}}}
+{"phase": "training", "model": "cleanA"}
+{"phase": "training", "model": "verifiedMix"}
+{"phase": "validation", "model": "baseline"}
+validation/baseline 8/150
+validation/baseline 16/150
+validation/baseline 24/150
+validation/baseline 32/150
+validation/baseline 40/150
+validation/baseline 48/150
+validation/baseline 56/150
+validation/baseline 64/150
+validation/baseline 72/150
+validation/baseline 80/150
+validation/baseline 88/150
+validation/baseline 96/150
+validation/baseline 104/150
+validation/baseline 112/150
+validation/baseline 120/150
+validation/baseline 128/150
+validation/baseline 136/150
+validation/baseline 144/150
+validation/baseline 150/150
+{"split": "validation", "model": "baseline", "n": 150, "correct": 1, "accuracy": 0.006666666666666667, "invalid": 149, "invalid_format_rate": 0.9933333333333333}
+{"phase": "validation", "model": "originalA123"}
+validation/originalA123 8/150
+validation/originalA123 16/150
+validation/originalA123 24/150
+validation/originalA123 32/150
+validation/originalA123 40/150
+validation/originalA123 48/150
+validation/originalA123 56/150
+validation/originalA123 64/150
+validation/originalA123 72/150
+validation/originalA123 80/150
+validation/originalA123 88/150
+validation/originalA123 96/150
+validation/originalA123 104/150
+validation/originalA123 112/150
+validation/originalA123 120/150
+validation/originalA123 128/150
+validation/originalA123 136/150
+validation/originalA123 144/150
+validation/originalA123 150/150
+{"split": "validation", "model": "originalA123", "n": 150, "correct": 56, "accuracy": 0.37333333333333335, "invalid": 68, "invalid_format_rate": 0.4533333333333333}
+{"phase": "validation", "model": "cleanA"}
+validation/cleanA 8/150
+validation/cleanA 16/150
+validation/cleanA 24/150
+validation/cleanA 32/150
+validation/cleanA 40/150
+validation/cleanA 48/150
+validation/cleanA 56/150
+validation/cleanA 64/150
+validation/cleanA 72/150
+validation/cleanA 80/150
+validation/cleanA 88/150
+validation/cleanA 96/150
+validation/cleanA 104/150
+validation/cleanA 112/150
+validation/cleanA 120/150
+validation/cleanA 128/150
+validation/cleanA 136/150
+validation/cleanA 144/150
+validation/cleanA 150/150
+{"split": "validation", "model": "cleanA", "n": 150, "correct": 73, "accuracy": 0.4866666666666667, "invalid": 30, "invalid_format_rate": 0.2}
+{"phase": "validation", "model": "verifiedMix"}
+validation/verifiedMix 8/150
+validation/verifiedMix 16/150
+validation/verifiedMix 24/150
+validation/verifiedMix 32/150
+validation/verifiedMix 40/150
+validation/verifiedMix 48/150
+validation/verifiedMix 56/150
+validation/verifiedMix 64/150
+validation/verifiedMix 72/150
+validation/verifiedMix 80/150
+validation/verifiedMix 88/150
+validation/verifiedMix 96/150
+validation/verifiedMix 104/150
+validation/verifiedMix 112/150
+validation/verifiedMix 120/150
+validation/verifiedMix 128/150
+validation/verifiedMix 136/150
+validation/verifiedMix 144/150
+validation/verifiedMix 150/150
+{"split": "validation", "model": "verifiedMix", "n": 150, "correct": 89, "accuracy": 0.5933333333333334, "invalid": 11, "invalid_format_rate": 0.07333333333333333}
+{"phase": "test", "selected_model": "verifiedMix"}
+test/baseline 8/200
+test/baseline 16/200
+test/baseline 24/200
+test/baseline 32/200
+test/baseline 40/200
+test/baseline 48/200
+test/baseline 56/200
+test/baseline 64/200
+test/baseline 72/200
+test/baseline 80/200
+test/baseline 88/200
+test/baseline 96/200
+test/baseline 104/200
+test/baseline 112/200
+test/baseline 120/200
+test/baseline 128/200
+test/baseline 136/200
+test/baseline 144/200
+test/baseline 152/200
+test/baseline 160/200
+test/baseline 168/200
+test/baseline 176/200
+test/baseline 184/200
+test/baseline 192/200
+test/baseline 200/200
+{"split": "test", "model": "baseline", "n": 200, "correct": 0, "accuracy": 0.0, "invalid": 199, "invalid_format_rate": 0.995}
+test/verifiedMix 8/200
+test/verifiedMix 16/200
+test/verifiedMix 24/200
+test/verifiedMix 32/200
+test/verifiedMix 40/200
+test/verifiedMix 48/200
+test/verifiedMix 56/200
+test/verifiedMix 64/200
+test/verifiedMix 72/200
+test/verifiedMix 80/200
+test/verifiedMix 88/200
+test/verifiedMix 96/200
+test/verifiedMix 104/200
+test/verifiedMix 112/200
+test/verifiedMix 120/200
+test/verifiedMix 128/200
+test/verifiedMix 136/200
+test/verifiedMix 144/200
+test/verifiedMix 152/200
+test/verifiedMix 160/200
+test/verifiedMix 168/200
+test/verifiedMix 176/200
+test/verifiedMix 184/200
+test/verifiedMix 192/200
+test/verifiedMix 200/200
+{"split": "test", "model": "verifiedMix", "n": 200, "correct": 72, "accuracy": 0.36, "invalid": 22, "invalid_format_rate": 0.11}
+{"phase": "completed", "selected_model": "verifiedMix", "student": {"n": 200, "correct": 72, "accuracy": 0.36, "invalid": 22, "invalid_format_rate": 0.11}}
+{
+  "selected_model": "verifiedMix",
+  "validation": {
+    "baseline": {
+      "n": 150,
+      "correct": 1,
+      "accuracy": 0.006666666666666667,
+      "invalid": 149,
+      "invalid_format_rate": 0.9933333333333333
+    },
+    "originalA123": {
+      "n": 150,
+      "correct": 56,
+      "accuracy": 0.37333333333333335,
+      "invalid": 68,
+      "invalid_format_rate": 0.4533333333333333
+    },
+    "cleanA": {
+      "n": 150,
+      "correct": 73,
+      "accuracy": 0.4866666666666667,
+      "invalid": 30,
+      "invalid_format_rate": 0.2
+    },
+    "verifiedMix": {
+      "n": 150,
+      "correct": 89,
+      "accuracy": 0.5933333333333334,
+      "invalid": 11,
+      "invalid_format_rate": 0.07333333333333333
+    }
+  },
+  "baseline": {
+    "n": 200,
+    "correct": 0,
+    "accuracy": 0.0,
+    "invalid": 199,
+    "invalid_format_rate": 0.995
+  },
+  "student": {
+    "n": 200,
+    "correct": 72,
+    "accuracy": 0.36,
+    "invalid": 22,
+    "invalid_format_rate": 0.11
+  },
+  "delta_pp": 36.0,
+  "original_A123_test_accuracy_for_context_only": 0.235,
+  "test_not_used_for_selection": true
+}

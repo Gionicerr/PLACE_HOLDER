@@ -1,0 +1,368 @@
+{
+  "source_archive": {
+    "path": "runs/imports/improvement-text.zip",
+    "bytes": 496154,
+    "sha256": "518b877ae33ade29420223d365fbffdaf89936293988cf0d2980ef2f181e95a4",
+    "members_verified": 53
+  },
+  "imported_files": 53,
+  "tokenizer_files_recovered": 6,
+  "artifact_files": 59,
+  "total_bytes": 33938182,
+  "files": [
+    {
+      "path": "cleanA/train.jsonl",
+      "bytes": 289587,
+      "sha256": "6a87fd51d730f37d38de59b844cbbc1212d8889fb3c33c85ed54250bbb8723e8",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training.log",
+      "bytes": 24174,
+      "sha256": "ff385530232e11c0ba92abf8249017ab393f168d8eb190f4ec26f98b4a0d36ad",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/README.md",
+      "bytes": 5206,
+      "sha256": "2590a6568191a188ceaffc09ebc68255ce314beba76fb2c98c069b6aff0eb5f2",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/adapter_config.json",
+      "bytes": 945,
+      "sha256": "aa88750c6e315a89bb15bf14686b54d46aaf413542f28087a30e2d48bf6452d8",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/added_tokens.json",
+      "bytes": 605,
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/chat_template.jinja",
+      "bytes": 2507,
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "origin": "Reconstructed from exact tokenizer.json; byte SHA equals Colab receipt"
+    },
+    {
+      "path": "cleanA/training/adapter/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/tokenizer.json",
+      "bytes": 11421994,
+      "sha256": "962b8d8c521fefa934665afddae177326e974ddd6a26e69ff31ad6bccbb5593b",
+      "origin": "Existing tokenizer.json with exact Colab receipt SHA"
+    },
+    {
+      "path": "cleanA/training/adapter/tokenizer_config.json",
+      "bytes": 4686,
+      "sha256": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/training_args.bin",
+      "bytes": 5841,
+      "sha256": "86e5f3800efe610ab711f126e83110f49e10282644143a6f942f2606b03b8d60",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/adapter/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "origin": "Reconstructed from exact tokenizer.json; byte SHA equals Colab receipt"
+    },
+    {
+      "path": "cleanA/training/all_results.json",
+      "bytes": 499,
+      "sha256": "855b82c62a8147b576501a705dab086a432440b29b6d3d45cb946a01f54fb9bc",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/run_config.json",
+      "bytes": 829,
+      "sha256": "e4778361e9fe47e627c3616697a69dc5afb9f8bcb264d264d026ccfd0e3b3e05",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/run_results.json",
+      "bytes": 499,
+      "sha256": "855b82c62a8147b576501a705dab086a432440b29b6d3d45cb946a01f54fb9bc",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training/trainer_state.json",
+      "bytes": 12979,
+      "sha256": "8ccd874cac530991f53d54a718694865c0316e3ef0e9c471981b877002d78bf7",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "cleanA/training_complete.json",
+      "bytes": 1450,
+      "sha256": "50b6229a697dee0dd3edfe0351368cbb6ff50331b25a4a195f6978089af9ea99",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/test/baseline.identity.json",
+      "bytes": 317,
+      "sha256": "0c35b0d3cda47aa12d975abaf8806381f4c77a1cc203c7fd4e15a2425374d30e",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/test/baseline.metrics.json",
+      "bytes": 100,
+      "sha256": "8604d0a3940b13c229b2a174cfad9f1f7ae214bf7468327b0fff0b28ee54ad99",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/test/baseline.predictions.jsonl",
+      "bytes": 235362,
+      "sha256": "55fc66e572bd2d6ebe2ad71b51982db3632365ecd299aa882b3cea27370e88a7",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/test/verifiedMix.identity.json",
+      "bytes": 382,
+      "sha256": "f317043faa5847d677c2e023566b88a76d82920ecf33ac5ea9fba948b6158cfa",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/test/verifiedMix.metrics.json",
+      "bytes": 100,
+      "sha256": "48b5ed4f270fd9dedaf36acef3a943eac2726fec6f3bc51c4de9dee200f02e17",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/test/verifiedMix.predictions.jsonl",
+      "bytes": 177933,
+      "sha256": "385f027dc8f3d6eafe3da53205459e38a351fbba1dc02d744769d0976dfd7e2b",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/baseline.identity.json",
+      "bytes": 323,
+      "sha256": "86c7e68bf36c5f25f62b5fa94f1a5560442c85cac35333a488775bda07ae76fa",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/baseline.metrics.json",
+      "bytes": 130,
+      "sha256": "d1b22b30c7c3e12cf970a3856210ee5f5fd16dcba61decc9af90fa6243549c6f",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/baseline.predictions.jsonl",
+      "bytes": 179557,
+      "sha256": "18f0fac84e51595f111d3132179cbf6ecd4471b530db2b62b88986ac7576a89d",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/cleanA.identity.json",
+      "bytes": 383,
+      "sha256": "25694c1dd1f6bedfb923939ac785f944c46b25d3ee388d4b8fbc38f6080ebb1f",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/cleanA.metrics.json",
+      "bytes": 113,
+      "sha256": "5a4211533eeb5ad2491e062647a81e67709c5bdc03db7faef4f001fe1fb27c6e",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/cleanA.predictions.jsonl",
+      "bytes": 143388,
+      "sha256": "61f6f3b64e47401401163db58b5407d1db728cc5fb531afef31c98391140dcce",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/originalA123.identity.json",
+      "bytes": 389,
+      "sha256": "708e693d805972caf7e03f3140fd945c7dfb03a60e05d23577b57d87090ba975",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/originalA123.metrics.json",
+      "bytes": 129,
+      "sha256": "fefd9327bd42524b56a58917a8305bd6d8a73abc57cc1e83cddf4e9aa4fbd1ba",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/originalA123.predictions.jsonl",
+      "bytes": 151849,
+      "sha256": "c00529aa10db8d391159ead7b3e489204f5ef4497f36aeef914fcff5dd07aa5f",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/verifiedMix.identity.json",
+      "bytes": 388,
+      "sha256": "8cfec228bad6f332ec9b95b2ada2b7b14a73c310456b17d847fb3b10c1f029e5",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/verifiedMix.metrics.json",
+      "bytes": 129,
+      "sha256": "137f48e1d1f63bf99936bafed72674e79d7684344d0b7441e76f5a0be4f562f6",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "evaluation/validation/verifiedMix.predictions.jsonl",
+      "bytes": 130825,
+      "sha256": "b98068b80440617d843e5072a83ee5bfccdbf8b09caf8417956ed8cd805786d6",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "input_manifest.json",
+      "bytes": 2450,
+      "sha256": "cb054f1e40ad4a1ead02fb269300bf6f91ed78da9ad2f4a37bc75100374fcf21",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 1099,
+      "sha256": "733cb87a2de99501627f9b94115e506f592a7fca389f80b8f47b53ff7c4020cc",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "pipeline.log",
+      "bytes": 6209,
+      "sha256": "48554f7fbdbd0cfef3700a847850f809361647a0aa8c3d9a76f9750e9885f9fa",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "run_manifest.json",
+      "bytes": 500,
+      "sha256": "b8e1be32c265b5f533e7bc0587ac440d6cd497ce1f437ca224419af1518f60fc",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "selection.json",
+      "bytes": 1121,
+      "sha256": "718807b6432d16f7b580b9807af664b08f079800579b70c549076d7a5af51824",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "status.json",
+      "bytes": 233,
+      "sha256": "b2c028aa7102031fcf382a3e3f7f4494b294effa015b881824372dbec7163ddf",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "validation.jsonl",
+      "bytes": 70266,
+      "sha256": "56c66cb6fd863fddca6f9b0e4cc3d240d03c6e9d7509d2d58d47e218a45adda7",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/train.jsonl",
+      "bytes": 643972,
+      "sha256": "f7bac0b7f879b3c35ecccd8bef4b1d38b65fdc507c16bcbcc02b45fd48bd5d7b",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training.log",
+      "bytes": 47561,
+      "sha256": "5a28d0c411d9ebfe0f10a6e98690568bedeb583115816a4e577aae38450765a2",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/README.md",
+      "bytes": 5206,
+      "sha256": "2590a6568191a188ceaffc09ebc68255ce314beba76fb2c98c069b6aff0eb5f2",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/adapter_config.json",
+      "bytes": 945,
+      "sha256": "0a45e3bc43fecf93824a056a286602943581161765769953aeb9eac55000020f",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/added_tokens.json",
+      "bytes": 605,
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/chat_template.jinja",
+      "bytes": 2507,
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "origin": "Reconstructed from exact tokenizer.json; byte SHA equals Colab receipt"
+    },
+    {
+      "path": "verifiedMix/training/adapter/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/tokenizer.json",
+      "bytes": 11421994,
+      "sha256": "962b8d8c521fefa934665afddae177326e974ddd6a26e69ff31ad6bccbb5593b",
+      "origin": "Existing tokenizer.json with exact Colab receipt SHA"
+    },
+    {
+      "path": "verifiedMix/training/adapter/tokenizer_config.json",
+      "bytes": 4686,
+      "sha256": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/training_args.bin",
+      "bytes": 5841,
+      "sha256": "27bae05551454935524a08f72abb1b8ae790a759592d3b63fd1db1f958664de7",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/adapter/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "origin": "Reconstructed from exact tokenizer.json; byte SHA equals Colab receipt"
+    },
+    {
+      "path": "verifiedMix/training/all_results.json",
+      "bytes": 497,
+      "sha256": "d0ee53405edc2282a5ecc9b6bf20493fc587926a3c538b37476d6409cfed948d",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/run_config.json",
+      "bytes": 839,
+      "sha256": "fe06d93b7b422cc45b122d56f26c7d64ae8620f15af36f4d42cc115c4f67d43f",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/run_results.json",
+      "bytes": 497,
+      "sha256": "d0ee53405edc2282a5ecc9b6bf20493fc587926a3c538b37476d6409cfed948d",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training/trainer_state.json",
+      "bytes": 27508,
+      "sha256": "93a2245a9b0767d2962a6b77956d3c18ee05bf6df2931fcd40699c2aecdd4092",
+      "origin": "Colab text archive"
+    },
+    {
+      "path": "verifiedMix/training_complete.json",
+      "bytes": 1450,
+      "sha256": "6c6447e1475faa33ed630f8e5cac884b74bf9398fc151ecb6fe130def969f235",
+      "origin": "Colab text archive"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "complete_all_runtime_artifacts_verified",
+  "colab_run_completed_utc": "2026-11-29T15:27:49.633512+00:00",
+  "verified_local_artifact_files": 61,
+  "original_archive_files_copied": 53,
+  "tokenizer_files_recovered_with_exact_receipt_hashes": 6,
+  "weights_locally_verified": true,
+  "github_publication": "complete_in_this_commit",
+  "pending_files": [],
+  "note": "All 61 runtime artifacts, including both original safetensors adapters, are present. All 15 receipt files per candidate match their SHA-256. Git blob hashes are verified after publication.",
+  "complete_manifest": "artifacts_manifest.json",
+  "final_weight_verification": "weights_verification.json"
+}

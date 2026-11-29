@@ -1,0 +1,38 @@
+{
+  "selected_model": "verifiedMix",
+  "selected_adapter": "/content/a123/runs/improvement123-v2/verifiedMix/training/adapter",
+  "rule": "maximum validation correct; minimum invalid; fixed model order",
+  "validation": {
+    "baseline": {
+      "n": 150,
+      "correct": 1,
+      "accuracy": 0.006666666666666667,
+      "invalid": 149,
+      "invalid_format_rate": 0.9933333333333333
+    },
+    "originalA123": {
+      "n": 150,
+      "correct": 56,
+      "accuracy": 0.37333333333333335,
+      "invalid": 68,
+      "invalid_format_rate": 0.4533333333333333
+    },
+    "cleanA": {
+      "n": 150,
+      "correct": 73,
+      "accuracy": 0.4866666666666667,
+      "invalid": 30,
+      "invalid_format_rate": 0.2
+    },
+    "verifiedMix": {
+      "n": 150,
+      "correct": 89,
+      "accuracy": 0.5933333333333334,
+      "invalid": 11,
+      "invalid_format_rate": 0.07333333333333333
+    }
+  },
+  "input_manifest_sha256": "7400c3ea72c7193ec8d4d404ba102d7ba8e04dfe2101e3c943c5c17cf50228f3",
+  "run_manifest_sha256": "9e55a2d08ff6d9890f50a8e051825be0006be7c19667a9c5de6b81c28bf209f4",
+  "test_used_for_selection": false
+}

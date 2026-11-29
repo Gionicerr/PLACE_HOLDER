@@ -1,0 +1,10 @@
+{
+  "run_manifest_sha256": "9e55a2d08ff6d9890f50a8e051825be0006be7c19667a9c5de6b81c28bf209f4",
+  "model": "verifiedMix",
+  "adapter_sha256": "8d72e71cf1d953cae710942f9bc32c7365540ccefa6cadfe4d16e2e3631e93c4",
+  "split": "validation",
+  "source_sha256": "335de84f2e6804b806bf2e92dbd0fe07effdaeeac0b35454cbc0df510592b797",
+  "max_new_tokens": 192,
+  "batch_size": 8,
+  "do_sample": false
+}
