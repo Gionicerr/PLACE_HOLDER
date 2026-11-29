@@ -1,0 +1,53 @@
+{
+  "stage": "full",
+  "seed": 123,
+  "teacher_A": {
+    "n": 1000,
+    "correct": 358,
+    "accuracy": 0.358,
+    "invalid": 501,
+    "invalid_format_rate": 0.501,
+    "length_limited": 251,
+    "response_tokens": {
+      "mean": 130.896,
+      "p50": 141,
+      "p95": 192,
+      "min": 6,
+      "max": 192
+    },
+    "summed_generation_seconds": 6685.3923220002325
+  },
+  "train_samples": 1000,
+  "validation_samples": 150,
+  "baseline": {
+    "n": 200,
+    "correct": 0,
+    "accuracy": 0,
+    "invalid": 199,
+    "invalid_format_rate": 0.995
+  },
+  "student": {
+    "n": 200,
+    "correct": 47,
+    "accuracy": 0.235,
+    "invalid": 115,
+    "invalid_format_rate": 0.575
+  },
+  "delta_pp": 23.5,
+  "sft": {
+    "epoch": 2,
+    "eval_loss": 2.0453596115112305,
+    "eval_runtime": 10.1005,
+    "eval_samples_per_second": 14.851,
+    "eval_steps_per_second": 7.425,
+    "peak_cuda_memory_allocated_bytes": 5705304576,
+    "total_flos": 1260442158786048,
+    "train_loss": 0.23137010953256062,
+    "train_runtime": 487.5629,
+    "train_samples": 1000,
+    "train_samples_per_second": 4.102,
+    "train_steps_per_second": 0.258,
+    "train_time_seconds": 487.77793004200004,
+    "validation_samples": 150
+  }
+}
