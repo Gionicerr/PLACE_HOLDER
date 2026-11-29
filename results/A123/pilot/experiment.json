@@ -1,0 +1,51 @@
+{
+  "stage": "pilot",
+  "sft": {
+    "teacher": "A",
+    "seed": 123,
+    "student": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0,
+    "target_modules": "all-linear",
+    "learning_rate": 0.0002,
+    "epochs": 2,
+    "effective_batch_size": 16,
+    "micro_batch_size": 2,
+    "max_length": 512,
+    "weight_decay": 0,
+    "eval_batch_size": 8,
+    "lr_scheduler": "linear",
+    "shared_train_commit": "471603698be7955c0b2491454920681279cf1332"
+  },
+  "device": "cuda",
+  "threads": 4,
+  "processor": "x86_64",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "gpu": "Tesla T4",
+  "teacher_sft_sha256": "b702506e888d5bcf9dab8833dc59dee4fedb8fe62c23bf0a5cc97e8e07389997",
+  "source_splits": {
+    "train": {
+      "count": 1000,
+      "sha256": "9ccdd23c6ca96c67c9afbeb18f6b3cd0ec042da875b089dc55773f0df5df69da"
+    },
+    "validation": {
+      "count": 150,
+      "sha256": "335de84f2e6804b806bf2e92dbd0fe07effdaeeac0b35454cbc0df510592b797"
+    },
+    "test": {
+      "count": 200,
+      "sha256": "d615995981e42a14e132cba14974637668c6344a356fee953584b658225fe138"
+    }
+  },
+  "versions": {
+    "torch": "2.7.1",
+    "transformers": "4.53.3",
+    "peft": "0.16.0",
+    "accelerate": "1.8.1",
+    "huggingface-hub": "0.34.4",
+    "safetensors": "0.5.3"
+  }
+}

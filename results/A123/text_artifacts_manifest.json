@@ -1,0 +1,236 @@
+{
+  "transfer": "Colab saved notebook output retrieved through authenticated Google Drive; archive extracted locally",
+  "files_copied": 38,
+  "bytes_copied": 716264,
+  "source_and_destination_sha256_equal": true,
+  "files": [
+    {
+      "source": "runs/pilot/A123/baseline.predictions.jsonl",
+      "path": "pilot/baseline.predictions.jsonl",
+      "bytes": 36221,
+      "sha256": "4c9f375d63f62feca25ce40ec44f91c430ee14080b920a13e4642afe4df4fc95"
+    },
+    {
+      "source": "runs/pilot/A123/experiment.json",
+      "path": "pilot/experiment.json",
+      "bytes": 1382,
+      "sha256": "12665f1c9c35f04471a5712c40ed384d2900014e50483f5356175ff4981239ca"
+    },
+    {
+      "source": "runs/pilot/A123/metrics.json",
+      "path": "pilot/metrics.json",
+      "bytes": 1239,
+      "sha256": "7cb44c60f3b7522eb6d44c29f1b7e0f127e2e206261af628097761ba1f70b5da"
+    },
+    {
+      "source": "runs/pilot/A123/notes.md",
+      "path": "pilot/notes.md",
+      "bytes": 1395,
+      "sha256": "d56558e4558d012e87c29c04ebbfd6058102089d610dff74ed21a3385e1d098c"
+    },
+    {
+      "source": "runs/pilot/A123/student.predictions.jsonl",
+      "path": "pilot/student.predictions.jsonl",
+      "bytes": 30942,
+      "sha256": "e1d450010e0584d131170d3ba69ed522d0534869628a5884f9af034770825010"
+    },
+    {
+      "source": "runs/pilot/A123/training/adapter/adapter_config.json",
+      "path": "pilot/training/adapter/adapter_config.json",
+      "bytes": 945,
+      "sha256": "07af80322fd38f9619e7c66ed701a5e8ef65d6f0f3640117a648340405d61191"
+    },
+    {
+      "source": "runs/pilot/A123/training/adapter/added_tokens.json",
+      "path": "pilot/training/adapter/added_tokens.json",
+      "bytes": 605,
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+    },
+    {
+      "source": "runs/pilot/A123/training/adapter/chat_template.jinja",
+      "path": "pilot/training/adapter/chat_template.jinja",
+      "bytes": 2507,
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+    },
+    {
+      "source": "runs/pilot/A123/training/adapter/README.md",
+      "path": "pilot/training/adapter/README.md",
+      "bytes": 5206,
+      "sha256": "2590a6568191a188ceaffc09ebc68255ce314beba76fb2c98c069b6aff0eb5f2"
+    },
+    {
+      "source": "runs/pilot/A123/training/adapter/special_tokens_map.json",
+      "path": "pilot/training/adapter/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "source": "runs/pilot/A123/training/adapter/tokenizer_config.json",
+      "path": "pilot/training/adapter/tokenizer_config.json",
+      "bytes": 4686,
+      "sha256": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614"
+    },
+    {
+      "source": "runs/pilot/A123/training/adapter/training_args.bin",
+      "path": "pilot/training/adapter/training_args.bin",
+      "bytes": 5777,
+      "sha256": "792e4f22de66cbd9a58b1053aef51acd70ee5b984fbd28724ba401276118f013"
+    },
+    {
+      "source": "runs/pilot/A123/training/all_results.json",
+      "path": "pilot/training/all_results.json",
+      "bytes": 494,
+      "sha256": "03b73439d8038c2e3f6cb032b450e1720003867f5f26dcefcbb01c2bcde8e0c3"
+    },
+    {
+      "source": "runs/pilot/A123/training/run_config.json",
+      "path": "pilot/training/run_config.json",
+      "bytes": 792,
+      "sha256": "4831cf799b63a1d01e23a27c3797609b789267ca977168f37e1d0d4e65df2ca4"
+    },
+    {
+      "source": "runs/pilot/A123/training/run_results.json",
+      "path": "pilot/training/run_results.json",
+      "bytes": 494,
+      "sha256": "03b73439d8038c2e3f6cb032b450e1720003867f5f26dcefcbb01c2bcde8e0c3"
+    },
+    {
+      "source": "runs/pilot/A123/training/trainer_state.json",
+      "path": "pilot/training/trainer_state.json",
+      "bytes": 3398,
+      "sha256": "7ff897bcaf7e00a724f017a1f33204af21e36fd1c705fd3fca6ee4cdd5b01e40"
+    },
+    {
+      "source": "runs/pilot/A123/training_attempts.jsonl",
+      "path": "pilot/training_attempts.jsonl",
+      "bytes": 113,
+      "sha256": "9902299935a5f62838000590ac0ff1f8f32473489f546475c3100acf49e824ee"
+    },
+    {
+      "source": "runs/pilot/A123/validation.jsonl",
+      "path": "pilot/validation.jsonl",
+      "bytes": 13779,
+      "sha256": "41b33bbd1d0c633666cc5b74d70bb3ec1d44b2d06f8905eb7c603187535f5734"
+    },
+    {
+      "source": "a123_pilot.log",
+      "path": "pilot/run.log",
+      "bytes": 6263,
+      "sha256": "750969af60be8f8cf1f5ca7a07e5ae5b4a82c3b84c1417a28ec3e2ead99b690f"
+    },
+    {
+      "source": "runs/full/A123/baseline.predictions.jsonl",
+      "path": "full/baseline.predictions.jsonl",
+      "bytes": 235362,
+      "sha256": "55fc66e572bd2d6ebe2ad71b51982db3632365ecd299aa882b3cea27370e88a7"
+    },
+    {
+      "source": "runs/full/A123/experiment.json",
+      "path": "full/experiment.json",
+      "bytes": 1381,
+      "sha256": "1570e56ec3d428e646c02c2d5b90ec77a77ebcfe619adf6ead8ffa5bdbd54c05"
+    },
+    {
+      "source": "runs/full/A123/metrics.json",
+      "path": "full/metrics.json",
+      "bytes": 1220,
+      "sha256": "e1850cb0da9424579229cc49fd00749a9b500bd642754322aa19462f3c59f3cb"
+    },
+    {
+      "source": "runs/full/A123/notes.md",
+      "path": "full/notes.md",
+      "bytes": 1403,
+      "sha256": "6e70fa0f1bd862c22489a5c6473611624c870acf95ced4321dbfaab9ddab5200"
+    },
+    {
+      "source": "runs/full/A123/student.predictions.jsonl",
+      "path": "full/student.predictions.jsonl",
+      "bytes": 204524,
+      "sha256": "58f08d3eeb3fb74e17f55750c8616c8266ad220ff700d78cb6c0887cdf069fc7"
+    },
+    {
+      "source": "runs/full/A123/training/adapter/adapter_config.json",
+      "path": "full/training/adapter/adapter_config.json",
+      "bytes": 945,
+      "sha256": "7f6ca445b15cc3ed9e48a4f47dcf34c7f682d087dabb6b8480a8b4ec6b01b184"
+    },
+    {
+      "source": "runs/full/A123/training/adapter/added_tokens.json",
+      "path": "full/training/adapter/added_tokens.json",
+      "bytes": 605,
+      "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b"
+    },
+    {
+      "source": "runs/full/A123/training/adapter/chat_template.jinja",
+      "path": "full/training/adapter/chat_template.jinja",
+      "bytes": 2507,
+      "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+    },
+    {
+      "source": "runs/full/A123/training/adapter/README.md",
+      "path": "full/training/adapter/README.md",
+      "bytes": 5206,
+      "sha256": "2590a6568191a188ceaffc09ebc68255ce314beba76fb2c98c069b6aff0eb5f2"
+    },
+    {
+      "source": "runs/full/A123/training/adapter/special_tokens_map.json",
+      "path": "full/training/adapter/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    {
+      "source": "runs/full/A123/training/adapter/tokenizer_config.json",
+      "path": "full/training/adapter/tokenizer_config.json",
+      "bytes": 4686,
+      "sha256": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614"
+    },
+    {
+      "source": "runs/full/A123/training/adapter/training_args.bin",
+      "path": "full/training/adapter/training_args.bin",
+      "bytes": 5777,
+      "sha256": "cf24c2b0cccd8a25e26edf7456b995d4ae07d3c5f9885a1729211be9f9f48e45"
+    },
+    {
+      "source": "runs/full/A123/training/all_results.json",
+      "path": "full/training/all_results.json",
+      "bytes": 501,
+      "sha256": "c34a0172e74f64de9f61fa9c86d0d6f9957fc4e29b660e615a8deac1f89c8593"
+    },
+    {
+      "source": "runs/full/A123/training/run_config.json",
+      "path": "full/training/run_config.json",
+      "bytes": 789,
+      "sha256": "2c63d87bd62f194783cb16b58f7b8c39b7b85fb9fd814e42af69b972bee9322c"
+    },
+    {
+      "source": "runs/full/A123/training/run_results.json",
+      "path": "full/training/run_results.json",
+      "bytes": 501,
+      "sha256": "c34a0172e74f64de9f61fa9c86d0d6f9957fc4e29b660e615a8deac1f89c8593"
+    },
+    {
+      "source": "runs/full/A123/training/trainer_state.json",
+      "path": "full/training/trainer_state.json",
+      "bytes": 21389,
+      "sha256": "4fe8cda3267b6ed1874b1a04a8922319e735f9369f5c271243d5eb9309560dba"
+    },
+    {
+      "source": "runs/full/A123/training_attempts.jsonl",
+      "path": "full/training_attempts.jsonl",
+      "bytes": 114,
+      "sha256": "3233cceb06649d59fcb05fe47f7077bf90b5ae6ecd579851de61afe19a487244"
+    },
+    {
+      "source": "runs/full/A123/validation.jsonl",
+      "path": "full/validation.jsonl",
+      "bytes": 70266,
+      "sha256": "56c66cb6fd863fddca6f9b0e4cc3d240d03c6e9d7509d2d58d47e218a45adda7"
+    },
+    {
+      "source": "a123_full.log",
+      "path": "full/run.log",
+      "bytes": 41624,
+      "sha256": "dd03da85932cfcd0b100dbe79d35a7189b3927c7722a84d5dec20aff49b4224a"
+    }
+  ]
+}

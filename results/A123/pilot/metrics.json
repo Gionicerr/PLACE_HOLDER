@@ -10,7 +10,7 @@
     "length_limited": 25,
     "response_tokens": {
       "mean": 130.64,
-      "p50": 139,
+      "p50": 139.0,
       "p95": 192,
       "min": 18,
       "max": 192
@@ -22,9 +22,9 @@
   "baseline": {
     "n": 30,
     "correct": 0,
-    "accuracy": 0,
+    "accuracy": 0.0,
     "invalid": 30,
-    "invalid_format_rate": 1
+    "invalid_format_rate": 1.0
   },
   "student": {
     "n": 30,
@@ -35,13 +35,13 @@
   },
   "delta_pp": 23.333333333333332,
   "sft": {
-    "epoch": 2,
+    "epoch": 2.0,
     "eval_loss": 1.8812083005905151,
     "eval_runtime": 1.5659,
     "eval_samples_per_second": 19.159,
     "eval_steps_per_second": 9.579,
     "peak_cuda_memory_allocated_bytes": 5616944640,
-    "total_flos": 124475179095552,
+    "total_flos": 124475179095552.0,
     "train_loss": 0.2782926687172481,
     "train_runtime": 41.3641,
     "train_samples": 100,

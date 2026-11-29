@@ -1,0 +1,61 @@
+{
+  "scope": "Original A123 artifacts only; no model selection or improvement tuning",
+  "predictions_recomputed_locally": true,
+  "original_source_identity_checked": true,
+  "training_configuration_checked": true,
+  "previous_reported_metrics_equal": true,
+  "stages": {
+    "pilot": {
+      "training_steps": 14,
+      "training_epochs": 2,
+      "train_samples": 100,
+      "validation_samples": 30,
+      "test_samples": 30,
+      "previous_reported_metrics_equal": true,
+      "recomputed": {
+        "baseline": {
+          "n": 30,
+          "correct": 0,
+          "accuracy": 0.0,
+          "invalid": 30,
+          "invalid_format_rate": 1.0
+        },
+        "student": {
+          "n": 30,
+          "correct": 7,
+          "accuracy": 0.23333333333333334,
+          "invalid": 17,
+          "invalid_format_rate": 0.5666666666666667
+        }
+      },
+      "delta_pp": 23.333333333333332
+    },
+    "full": {
+      "training_steps": 126,
+      "training_epochs": 2,
+      "train_samples": 1000,
+      "validation_samples": 150,
+      "test_samples": 200,
+      "previous_reported_metrics_equal": true,
+      "recomputed": {
+        "baseline": {
+          "n": 200,
+          "correct": 0,
+          "accuracy": 0.0,
+          "invalid": 199,
+          "invalid_format_rate": 0.995
+        },
+        "student": {
+          "n": 200,
+          "correct": 47,
+          "accuracy": 0.235,
+          "invalid": 115,
+          "invalid_format_rate": 0.575
+        }
+      },
+      "delta_pp": 23.5
+    }
+  },
+  "weights_verified": false,
+  "weights_status": "Still in Colab; this audit covers imported predictions/configs/logs, not adapter tensors"
+}
