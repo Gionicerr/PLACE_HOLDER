@@ -1,7 +1,7 @@
 {
   "training_and_evaluation": "completed",
   "finished_utc": "2026-11-29T13:59:45.157714+00:00",
-  "github_artifact_transfer": "incomplete_weights_pending",
+  "github_artifact_transfer": "complete_in_this_commit",
   "metrics_source": "Original metrics.json files obtained via authenticated Google Drive and verified against all saved predictions",
   "predictions_recomputed_locally": true,
   "colab_notebook": "https://colab.research.google.com/drive/1t02UPPhUdWKx10i3C00AbgfEk_81duM6",
@@ -9,35 +9,44 @@
     "runtime_path": "/content/A123-complete-results.zip",
     "bytes": 40725075,
     "sha256_displayed_by_colab": "74deb8203095bdcbf8a8b174c248bae827cb44122707626cf1141abe13fa9ddb",
-    "downloaded_locally": false
+    "downloaded_locally": true,
+    "sha256_verified_locally": true
   },
   "adapters": {
     "pilot": {
       "bytes": 17640136,
       "sha256_displayed_by_colab": "659d3629c69bf0ca5e34a00b914f8a47ffe73161e15334536c72f9e3122dd7ab",
-      "downloaded_locally": false,
-      "sha256_verified_locally": false
+      "downloaded_locally": true,
+      "sha256_verified_locally": true,
+      "tensor_integrity_verified": true,
+      "path": "pilot/training/adapter/adapter_model.safetensors"
     },
     "full": {
       "bytes": 17640136,
       "sha256_displayed_by_colab": "77baf85f4c4aad9bfdb778c972d7aaeea50e5b0249e9128c0ddb076b8831ccf6",
-      "downloaded_locally": false,
-      "sha256_verified_locally": false
+      "downloaded_locally": true,
+      "sha256_verified_locally": true,
+      "tensor_integrity_verified": true,
+      "path": "full/training/adapter/adapter_model.safetensors"
     }
   },
-  "remaining": [
-    "Obtain pilot and full adapter_model.safetensors and complete tokenizer files from the existing Colab runtime",
-    "Verify transferred weight hashes and tensor integrity",
-    "Publish the complete artifact set to GitHub"
-  ],
+  "remaining": [],
   "text_artifacts": {
     "local_transfer": "completed",
-    "publication": "prepared_for_publication",
+    "publication": "completed",
     "files": 38,
     "bytes": 716264,
     "source_and_destination_sha256_equal": true,
     "manifest": "text_artifacts_manifest.json",
     "manifest_sha256": "06de30ce1aa7e89fb464fd063828104e15fdb1d3f20aa0e1d7b6fd3d1e6f3203",
     "verification": "verification.json"
+  },
+  "complete_artifacts": {
+    "publication": "complete_in_this_commit",
+    "files": 47,
+    "bytes": 67737988,
+    "manifest": "artifacts_manifest.json",
+    "manifest_sha256": "394c6c693946ff9f752add9296092ad4b3e0221f562ab082b53a176ef6bca545",
+    "all_source_hashes_verified": true
   }
 }

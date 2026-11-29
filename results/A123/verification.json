@@ -57,5 +57,33 @@
     }
   },
   "weights_verified": false,
-  "weights_status": "Still in Colab; this audit covers imported predictions/configs/logs, not adapter tensors"
+  "weights_status": "Still in Colab; this audit covers imported predictions/configs/logs, not adapter tensors",
+  "complete_archive_sha256_verified": true,
+  "all_runtime_files_transferred": true,
+  "weight_integrity": {
+    "pilot": {
+      "bytes": 17640136,
+      "sha256": "659d3629c69bf0ca5e34a00b914f8a47ffe73161e15334536c72f9e3122dd7ab",
+      "tensor_count": 336,
+      "trainable_parameters": 4399104,
+      "dtype": "F32",
+      "rank": 8,
+      "all_values_finite": true,
+      "data_offsets_complete_nonoverlapping": true,
+      "adapter_configuration_matches": true,
+      "tensor_names_sha256": "b4fe709dfe7b582ca15105aeb61130f3a52861fea368741e38e605251e8b091c"
+    },
+    "full": {
+      "bytes": 17640136,
+      "sha256": "77baf85f4c4aad9bfdb778c972d7aaeea50e5b0249e9128c0ddb076b8831ccf6",
+      "tensor_count": 336,
+      "trainable_parameters": 4399104,
+      "dtype": "F32",
+      "rank": 8,
+      "all_values_finite": true,
+      "data_offsets_complete_nonoverlapping": true,
+      "adapter_configuration_matches": true,
+      "tensor_names_sha256": "b4fe709dfe7b582ca15105aeb61130f3a52861fea368741e38e605251e8b091c"
+    }
+  }
 }
