@@ -1,0 +1,10 @@
+{
+  "run_manifest_sha256": "8a5e6ae69a144621750949451901327f9ff8de1f1f977b1b2d25f67d2bd44c22",
+  "model": "cleanA",
+  "adapter_sha256": "d38f9403bf2a75013baac30a29ec345bdff9d2e51d14d430dfd5974742a9e01b",
+  "split": "test",
+  "source_sha256": "d615995981e42a14e132cba14974637668c6344a356fee953584b658225fe138",
+  "max_new_tokens": 192,
+  "batch_size": 8,
+  "do_sample": false
+}

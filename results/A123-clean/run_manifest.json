@@ -1,0 +1,41 @@
+{
+  "purpose": "Fixed Teacher-A-only cleanA test evaluation requested after the mixed-teacher experiment",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "candidate": "cleanA",
+  "seed": 123,
+  "adapter": {
+    "weight_sha256": "d38f9403bf2a75013baac30a29ec345bdff9d2e51d14d430dfd5974742a9e01b",
+    "config_sha256": "aa88750c6e315a89bb15bf14686b54d46aaf413542f28087a30e2d48bf6452d8",
+    "training_receipt_sha256": "50b6229a697dee0dd3edfe0351368cbb6ff50331b25a4a195f6978089af9ea99",
+    "receipt_files_verified": 15
+  },
+  "training_performed": false,
+  "candidate_selection_performed": false,
+  "mixed_teacher_evaluation_performed": false,
+  "test_previously_used": true,
+  "test_source": {
+    "count": 200,
+    "sha256": "d615995981e42a14e132cba14974637668c6344a356fee953584b658225fe138"
+  },
+  "generation": {
+    "max_new_tokens": 192,
+    "batch_size": 8,
+    "do_sample": false
+  },
+  "script_sha256": "f81997988c040f758a716da1987b13bfedc5182c8ef0e49c0ac69b24da77352f",
+  "evaluator_sha256": "0afcb521115b090bd8a19b33ee9018928c9446a4eb2310f20ad8a9c77d91a9eb",
+  "protocol_sha256": "e5b61b876616213c560e2aa714a47e73ef029da9b5143b44e3ee5b88bd9d2836",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "threads": 4,
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "versions": {
+    "torch": "2.7.1",
+    "transformers": "4.53.3",
+    "peft": "0.16.0",
+    "accelerate": "1.8.1",
+    "huggingface-hub": "0.34.4",
+    "safetensors": "0.5.3"
+  }
+}

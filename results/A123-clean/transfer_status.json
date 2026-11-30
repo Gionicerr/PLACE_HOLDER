@@ -1,0 +1,64 @@
+{
+  "status": "complete_all_artifacts_verified",
+  "github_publication": "complete_in_this_commit",
+  "teacher": "A",
+  "model": "cleanA",
+  "seed": 123,
+  "training_artifact_source_commit": "cc72cd336e62cb8bad195bf7303d1fda267a2a28",
+  "training_receipt_files_verified": 15,
+  "adapter_sha256": "d38f9403bf2a75013baac30a29ec345bdff9d2e51d14d430dfd5974742a9e01b",
+  "training_and_validation_source_files_copied": 24,
+  "evaluation_archive": {
+    "bytes": 46662,
+    "sha256": "e5f950d4d11d84a0948bb66d3428709afa152bc8d055d73c95d3e3e14c1fe440",
+    "crc_verified": true,
+    "all_8_members_copied_exactly": true,
+    "files": [
+      {
+        "path": "decision.json",
+        "bytes": 370,
+        "sha256": "45e47e6b844ebe93ede3cb3f6536051afecd934d5e32d6a90b78bf2ccfd03066"
+      },
+      {
+        "path": "evaluation/test/cleanA.identity.json",
+        "bytes": 377,
+        "sha256": "38adbad8e6645bfca8e7b1a2c6d558ecf101ec3c56236e5879d02f8f82f57f05"
+      },
+      {
+        "path": "evaluation/test/cleanA.metrics.json",
+        "bytes": 101,
+        "sha256": "5cfe1948b18272d627d9010acf7555112b7d9a9ba453cd44a0481b44ddf5b494"
+      },
+      {
+        "path": "evaluation/test/cleanA.predictions.jsonl",
+        "bytes": 194386,
+        "sha256": "d1dc51a455c23dadab3eee741f5eb766979a18d19d5c87a4c621eef90940a759"
+      },
+      {
+        "path": "evaluation.log",
+        "bytes": 701,
+        "sha256": "3b539316bec67ca71e0f3bd9fe58534fac1393b7894cdcd352f1f5c1b49191b9"
+      },
+      {
+        "path": "metrics.json",
+        "bytes": 322,
+        "sha256": "91a8beb0ea7b8ff9417217f475eeabb21f7ae465d44e9e355290c02b23904615"
+      },
+      {
+        "path": "run_manifest.json",
+        "bytes": 1517,
+        "sha256": "a6b046aa6d9bdab369c1adf052c27d22d69b48bde85cf7e0ffe599dfcc0af562"
+      },
+      {
+        "path": "status.json",
+        "bytes": 217,
+        "sha256": "ffc65b447e1aa2285b335f02f388e7c0945af6555aac64f24d8a091419ec32b4"
+      }
+    ]
+  },
+  "independent_training_audit": "verification_training.json",
+  "independent_test_audit": "verification_test.json",
+  "all_200_test_predictions_recomputed": true,
+  "manifest": "artifacts_manifest.json",
+  "pending_files": []
+}

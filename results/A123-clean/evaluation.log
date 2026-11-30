@@ -1,0 +1,27 @@
+test/cleanA 8/200
+test/cleanA 16/200
+test/cleanA 24/200
+test/cleanA 32/200
+test/cleanA 40/200
+test/cleanA 48/200
+test/cleanA 56/200
+test/cleanA 64/200
+test/cleanA 72/200
+test/cleanA 80/200
+test/cleanA 88/200
+test/cleanA 96/200
+test/cleanA 104/200
+test/cleanA 112/200
+test/cleanA 120/200
+test/cleanA 128/200
+test/cleanA 136/200
+test/cleanA 144/200
+test/cleanA 152/200
+test/cleanA 160/200
+test/cleanA 168/200
+test/cleanA 176/200
+test/cleanA 184/200
+test/cleanA 192/200
+test/cleanA 200/200
+{"split": "test", "model": "cleanA", "n": 200, "correct": 76, "accuracy": 0.38, "invalid": 53, "invalid_format_rate": 0.265}
+{'n': 200, 'correct': 76, 'accuracy': 0.38, 'invalid': 53, 'invalid_format_rate': 0.265}

@@ -1,0 +1,77 @@
+{
+  "plan": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "seed": 123,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "rank": 8,
+    "alpha": 16,
+    "micro_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "generation_max_new_tokens": 192,
+    "eval_batch_size": 8,
+    "selection_rule": "maximum validation correct; minimum invalid; fixed model order"
+  },
+  "script_sha256": "0afcb521115b090bd8a19b33ee9018928c9446a4eb2310f20ad8a9c77d91a9eb",
+  "trainer_sha256": "e415a68ec2c54ca0e5dbce832afd5088130c50efb43f1530971a1fd872374dee",
+  "protocol_sha256": "e5b61b876616213c560e2aa714a47e73ef029da9b5143b44e3ee5b88bd9d2836",
+  "source_splits": {
+    "train": {
+      "count": 1000,
+      "sha256": "9ccdd23c6ca96c67c9afbeb18f6b3cd0ec042da875b089dc55773f0df5df69da"
+    },
+    "validation": {
+      "count": 150,
+      "sha256": "335de84f2e6804b806bf2e92dbd0fe07effdaeeac0b35454cbc0df510592b797"
+    },
+    "test": {
+      "count": 200,
+      "sha256": "d615995981e42a14e132cba14974637668c6344a356fee953584b658225fe138"
+    }
+  },
+  "raw_sha256": {
+    "A": "1ba122b20578a6fc55349b8598dc3213cbb743e0aa59921c7d0a89edfe3d3853",
+    "B": "8c908127408d5d602a7c3cffdd58eeebe635cfb5a79b74d9f094ea2d8df902a5",
+    "C": "b1a70fa25b677fccf18f1c3ba57e3a01b52a28e9f6781174a0f83eff79d8d4e8"
+  },
+  "candidate_sha256": {
+    "cleanA": "6fb23b3adc1bc286816b632511d002e4e9d4379a3d652eea2e2935a20821b3d6",
+    "verifiedMix": "2d3a699d02aca24ed18ef3f02ff31d27c39f44f616838dbe2ebe26e963715de7"
+  },
+  "sft_file_sha256": {
+    "cleanA": "6a87fd51d730f37d38de59b844cbbc1212d8889fb3c33c85ed54250bbb8723e8",
+    "verifiedMix": "f7bac0b7f879b3c35ecccd8bef4b1d38b65fdc507c16bcbcc02b45fd48bd5d7b"
+  },
+  "max_length": {
+    "cleanA": 512,
+    "verifiedMix": 512
+  },
+  "longest_complete_sequence": {
+    "cleanA": 363,
+    "verifiedMix": 390
+  },
+  "training_samples": {
+    "cleanA": 355,
+    "verifiedMix": 805
+  },
+  "train_reference_used_for_filtering": true,
+  "test_used_for_training_or_selection": false,
+  "audit": {
+    "A": {
+      "strict_correct_complete": 355,
+      "excluded_length": 251,
+      "excluded_wrong_or_invalid": 394
+    },
+    "B": {
+      "strict_correct_complete": 621,
+      "excluded_length": 270,
+      "excluded_wrong_or_invalid": 109
+    },
+    "C": {
+      "strict_correct_complete": 568,
+      "excluded_length": 76,
+      "excluded_wrong_or_invalid": 356
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "n": 200,
+  "correct": 76,
+  "accuracy": 0.38,
+  "invalid": 53,
+  "invalid_format_rate": 0.265
+}

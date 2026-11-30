@@ -1,0 +1,16 @@
+{
+  "input_manifest_sha256": "7400c3ea72c7193ec8d4d404ba102d7ba8e04dfe2101e3c943c5c17cf50228f3",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "threads": 4,
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "versions": {
+    "torch": "2.7.1",
+    "transformers": "4.53.3",
+    "peft": "0.16.0",
+    "accelerate": "1.8.1",
+    "huggingface-hub": "0.34.4",
+    "safetensors": "0.5.3"
+  },
+  "original_adapter_sha256": "77baf85f4c4aad9bfdb778c972d7aaeea50e5b0249e9128c0ddb076b8831ccf6"
+}

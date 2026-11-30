@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-30T03:59:27.007372+00:00",
+  "constraint": "Teacher A only, participant 2, seed 123",
+  "eligible_validation_correct": {
+    "originalA123": 56,
+    "cleanA": 73
+  },
+  "validation_n": 150,
+  "selected": "cleanA",
+  "test_used_for_selection": false,
+  "known_test_previously_evaluated_for_other_models": true,
+  "training_performed_this_run": false
+}

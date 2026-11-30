@@ -1,0 +1,176 @@
+{
+  "scope": "Independent post-run integrity audit of the fixed Teacher-A-only cleanA test; no model generation, retraining, test-driven selection, or protocol changes",
+  "audited_utc": "2026-11-30T04:09:07.867581+00:00",
+  "audit_result": "PASS",
+  "source_artifact_root": "runs/imports/cleanA123-test",
+  "source_archive": {
+    "path": "runs/imports/A123-clean-test-results.zip",
+    "bytes": 46662,
+    "sha256": "e5f950d4d11d84a0948bb66d3428709afa152bc8d055d73c95d3e3e14c1fe440",
+    "crc_check_passed": true,
+    "extracted_files_verified": 8,
+    "all_archive_and_extracted_bytes_equal": true
+  },
+  "archive_files": [
+    {
+      "path": "decision.json",
+      "bytes": 370,
+      "sha256": "45e47e6b844ebe93ede3cb3f6536051afecd934d5e32d6a90b78bf2ccfd03066",
+      "zip_stored_modification_time": "2026-11-30T03:59:26"
+    },
+    {
+      "path": "evaluation.log",
+      "bytes": 701,
+      "sha256": "3b539316bec67ca71e0f3bd9fe58534fac1393b7894cdcd352f1f5c1b49191b9",
+      "zip_stored_modification_time": "2026-11-30T04:05:56"
+    },
+    {
+      "path": "evaluation/test/cleanA.identity.json",
+      "bytes": 377,
+      "sha256": "38adbad8e6645bfca8e7b1a2c6d558ecf101ec3c56236e5879d02f8f82f57f05",
+      "zip_stored_modification_time": "2026-11-30T04:01:06"
+    },
+    {
+      "path": "evaluation/test/cleanA.metrics.json",
+      "bytes": 101,
+      "sha256": "5cfe1948b18272d627d9010acf7555112b7d9a9ba453cd44a0481b44ddf5b494",
+      "zip_stored_modification_time": "2026-11-30T04:05:56"
+    },
+    {
+      "path": "evaluation/test/cleanA.predictions.jsonl",
+      "bytes": 194386,
+      "sha256": "d1dc51a455c23dadab3eee741f5eb766979a18d19d5c87a4c621eef90940a759",
+      "zip_stored_modification_time": "2026-11-30T04:05:56"
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 322,
+      "sha256": "91a8beb0ea7b8ff9417217f475eeabb21f7ae465d44e9e355290c02b23904615",
+      "zip_stored_modification_time": "2026-11-30T04:05:56"
+    },
+    {
+      "path": "run_manifest.json",
+      "bytes": 1517,
+      "sha256": "a6b046aa6d9bdab369c1adf052c27d22d69b48bde85cf7e0ffe599dfcc0af562",
+      "zip_stored_modification_time": "2026-11-30T04:01:04"
+    },
+    {
+      "path": "status.json",
+      "bytes": 217,
+      "sha256": "ffc65b447e1aa2285b335f02f388e7c0945af6555aac64f24d8a091419ec32b4",
+      "zip_stored_modification_time": "2026-11-30T04:05:56"
+    }
+  ],
+  "evaluation_wrapper_commit": "67f24f6945565f6701aadd32b29798aeec4ab6ea",
+  "source_code_sha256": {
+    "experiments/evaluate_clean_a.py": "f81997988c040f758a716da1987b13bfedc5182c8ef0e49c0ac69b24da77352f",
+    "experiments/improve_student.py": "0afcb521115b090bd8a19b33ee9018928c9446a4eb2310f20ad8a9c77d91a9eb",
+    "protocol.py": "e5b61b876616213c560e2aa714a47e73ef029da9b5143b44e3ee5b88bd9d2836"
+  },
+  "checks": {
+    "source_code_hashes_match": true,
+    "all_split_hashes_and_counts_match": true,
+    "split_IDs_disjoint": true,
+    "all_200_test_IDs_unique_and_in_source_order": true,
+    "all_prompts_and_references_match": true,
+    "all_extracted_answers_and_correctness_recomputed": true,
+    "all_metric_files_and_completed_status_match": true,
+    "all_15_training_receipt_files_rechecked": true,
+    "evaluated_weight_is_exact_cleanA": true,
+    "run_manifest_identity_metrics_chain_matches": true,
+    "evaluation_log_batches_8_through_200_complete": true,
+    "fixed_generation_protocol_192_greedy_batch8": true
+  },
+  "source_splits": {
+    "train": {
+      "count": 1000,
+      "sha256": "9ccdd23c6ca96c67c9afbeb18f6b3cd0ec042da875b089dc55773f0df5df69da"
+    },
+    "validation": {
+      "count": 150,
+      "sha256": "335de84f2e6804b806bf2e92dbd0fe07effdaeeac0b35454cbc0df510592b797"
+    },
+    "test": {
+      "count": 200,
+      "sha256": "d615995981e42a14e132cba14974637668c6344a356fee953584b658225fe138"
+    }
+  },
+  "run_manifest_canonical_json_sha256": "8a5e6ae69a144621750949451901327f9ff8de1f1f977b1b2d25f67d2bd44c22",
+  "model_identity": {
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "teacher": "A",
+    "seed": 123,
+    "training_performed_this_evaluation": false,
+    "weight_sha256": "d38f9403bf2a75013baac30a29ec345bdff9d2e51d14d430dfd5974742a9e01b",
+    "training_receipt_sha256": "50b6229a697dee0dd3edfe0351368cbb6ff50331b25a4a195f6978089af9ea99",
+    "receipt_files_verified": 15
+  },
+  "training_audit": {
+    "path": "results/A123-clean/verification_training.json",
+    "sha256": "70f2d2dda0f35bfd79ad2b92df00c79158a280314b4d8f6bdaff040ae01f5386"
+  },
+  "decision_and_timing": {
+    "decision_path": "runs/imports/cleanA123-test/decision.json",
+    "decision_sha256": "45e47e6b844ebe93ede3cb3f6536051afecd934d5e32d6a90b78bf2ccfd03066",
+    "selected_before_new_test": "cleanA",
+    "basis": "User restricted the run to Teacher A; existing validation cleanA73/150 exceeds originalA12356/150",
+    "decision_record_utc": "2026-11-30T03:59:27.007372+00:00",
+    "completed_status_utc": "2026-11-30T04:05:56.315923+00:00",
+    "decision_record_precedes_completion": true,
+    "archive_time_order": "decision < run_manifest <= evaluation_identity < predictions",
+    "wrapper_persists_fixed_adapter_manifest_before_reading_test": true,
+    "decision_matches_weight_identity": true,
+    "timing_limit": "Decision record and ZIP timestamps are internally consistent provenance, not independently signed timing evidence; decision.json is separately archived, not included in the run-manifest digest."
+  },
+  "recomputed_test": {
+    "n": 200,
+    "correct": 76,
+    "accuracy": 0.38,
+    "invalid": 53,
+    "invalid_format_rate": 0.265
+  },
+  "test_percent_values": {
+    "accuracy": 38.0,
+    "invalid_format_rate": 26.5
+  },
+  "descriptive_comparisons_only": {
+    "used_for_model_selection": false,
+    "original_A123": {
+      "metrics_path": "results/A123/full/metrics.json",
+      "metrics_sha256": "e1850cb0da9424579229cc49fd00749a9b500bd642754322aa19462f3c59f3cb",
+      "test": {
+        "n": 200,
+        "correct": 47,
+        "accuracy": 0.235,
+        "invalid": 115,
+        "invalid_format_rate": 0.575
+      },
+      "additional_correct": 29,
+      "accuracy_gain_percentage_points": 14.5,
+      "relative_accuracy_gain_percent": 61.702127659574465,
+      "invalid_reduction_count": 62
+    },
+    "verifiedMix": {
+      "metrics_path": "results/improvement123/metrics.json",
+      "metrics_sha256": "733cb87a2de99501627f9b94115e506f592a7fca389f80b8f47b53ff7c4020cc",
+      "test": {
+        "n": 200,
+        "correct": 72,
+        "accuracy": 0.36,
+        "invalid": 22,
+        "invalid_format_rate": 0.11
+      },
+      "additional_correct": 4,
+      "accuracy_gain_percentage_points": 2.0,
+      "additional_invalid_count": 31,
+      "different_training_scope": "verifiedMix uses Teacher A+B+C; cleanA uses only Teacher A"
+    }
+  },
+  "limitations": [
+    "The 200-task test was previously evaluated for other models; this is not a fresh independent holdout.",
+    "cleanA was fixed under the user-requested A-only constraint using existing validation before this test evaluation; comparisons here are descriptive, not a new selection step.",
+    "The test score38% differs from validation73/150=48.6667%; neither score guarantees future performance.",
+    "The test evaluation did not retrain the adapter; training time and peak training memory must come from the original cleanA training artifacts."
+  ]
+}
