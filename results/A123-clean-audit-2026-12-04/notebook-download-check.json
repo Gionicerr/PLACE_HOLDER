@@ -1,0 +1,9 @@
+{
+  "download_cell_executed": true,
+  "notebook_code_cells_compiled": 3,
+  "all_15_training_artifacts_sha256_verified": true,
+  "source_files_sha256_verified": 6,
+  "wrapper_verify_only_passed": true,
+  "dependency_installation_and_GPU_generation_executed": false,
+  "only_notebook_change": "ROOT redirected from /content to an isolated local task directory"
+}

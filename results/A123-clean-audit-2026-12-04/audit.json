@@ -1,0 +1,125 @@
+{
+  "audit_result": "PASS",
+  "audited_utc": "2026-12-04T14:14:17.686205+00:00",
+  "audit_script_sha256": "54dabfbb6c702c1cfadfd623d1e369e52e0ecab08ce47e98f66c6a1e97dea448",
+  "audit_environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "packages": {
+      "numpy": "2.3.5",
+      "tokenizers": "0.21.4",
+      "Jinja2": "3.1.6"
+    }
+  },
+  "scope": "Offline integrity, tensor, training-data and saved-prediction audit; no model generation or retraining",
+  "artifact_manifest_files_verified": 39,
+  "training_receipt_files_verified": 15,
+  "splits": {
+    "counts": {
+      "train": 1000,
+      "validation": 150,
+      "test": 200
+    },
+    "sha256_verified": true,
+    "IDs_and_exact_normalized_questions_disjoint": true
+  },
+  "training_data": {
+    "examples": 355,
+    "teacher_counts": {
+      "A": 355
+    },
+    "exact_reconstruction": true,
+    "all_responses_unchanged": true,
+    "filter": "Teacher A; finish_reason=stop; strict final number matches TRAIN reference",
+    "TRAIN_reference_used_for_filtering": true
+  },
+  "tokenization": {
+    "chat_prompts_checked": 1350,
+    "training_and_validation_sequences": 505,
+    "longest_tokens": 363,
+    "truncated_sequences": 0,
+    "assistant_only_loss_mask_verified": true,
+    "assistant_end_token_supervised": true,
+    "minimum_target_tokens": 5
+  },
+  "training": {
+    "configuration": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "resolved_checkpoint_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "seed": 123,
+      "epochs": 3,
+      "learning_rate": 0.0001,
+      "max_length": 512,
+      "batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "world_size": 1,
+      "gpu": "Tesla T4",
+      "bf16": false
+    },
+    "steps": 69,
+    "logged_steps": 69,
+    "train_time_seconds": 222.09722818299997,
+    "peak_allocated_bytes": 5284339200
+  },
+  "weights": {
+    "sha256": "d38f9403bf2a75013baac30a29ec345bdff9d2e51d14d430dfd5974742a9e01b",
+    "bytes": 17640136,
+    "tensors": 336,
+    "parameters": 4399104,
+    "all_finite": true,
+    "all_tensors_nonzero": true,
+    "shapes_and_data_offsets_valid": true
+  },
+  "recomputed": {
+    "validation": {
+      "n": 150,
+      "correct": 73,
+      "accuracy": 0.4866666666666667,
+      "invalid": 30,
+      "invalid_format_rate": 0.2
+    },
+    "test": {
+      "n": 200,
+      "correct": 76,
+      "accuracy": 0.38,
+      "invalid": 53,
+      "invalid_format_rate": 0.265
+    }
+  },
+  "original_A123_test": {
+    "n": 200,
+    "correct": 47,
+    "accuracy": 0.235,
+    "invalid": 115,
+    "invalid_format_rate": 0.575
+  },
+  "paired_strict_correctness": {
+    "both_correct": 37,
+    "newly_correct": 39,
+    "regressed": 10,
+    "both_not_correct": 114
+  },
+  "github": {
+    "observed_commit": "8b468eadfdfb89da2fea7880f4ddbd2ab76ffce4",
+    "tracked_files_checked": 260,
+    "github_blob_count": 260,
+    "local_vs_remote_differences": [],
+    "github_only_paths": [],
+    "cleanA_package_files": 39,
+    "cleanA_differences": []
+  },
+  "report_eligibility": {
+    "same_training_protocol_as_original_A123": false,
+    "can_replace_original_without_changing_design": false,
+    "appropriate_scope": "Separate A-only improvement experiment; alternatively explicitly change the research design for all comparison groups"
+  },
+  "limitations": [
+    "No fresh forward pass or generated answers in this audit.",
+    "Report NA and LLM adjudications were not reproduced; their code and labels were not supplied.",
+    "Correct final TRAIN numbers do not certify every intermediate reasoning step.",
+    "The test split was previously used; this is not a new holdout.",
+    "cleanA changes dataset filtering/size, epochs and learning rate together; their separate causal effects are not established."
+  ]
+}

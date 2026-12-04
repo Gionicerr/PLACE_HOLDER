@@ -1,0 +1,185 @@
+{
+  "checked_on_moscow": "2026-12-04",
+  "repository": "https://github.com/Gionicerr/PLACE_HOLDER",
+  "remote_commit": "8b468eadfdfb89da2fea7880f4ddbd2ab76ffce4",
+  "local_commit": "8b468eadfdfb89da2fea7880f4ddbd2ab76ffce4",
+  "local_tracked_files": 260,
+  "github_files": 260,
+  "missing_on_github": [],
+  "git_version_differences": [],
+  "worktree_bytes_differ_from_git_blob": [],
+  "remote_only_files": [],
+  "artifact_manifests": [
+    {
+      "path": "data/teachers/manifest.json",
+      "files_checked": 24,
+      "issues": []
+    },
+    {
+      "path": "results/A123/artifacts_manifest.json",
+      "files_checked": 47,
+      "issues": []
+    },
+    {
+      "path": "results/improvement123/artifacts_manifest.json",
+      "files_checked": 67,
+      "issues": []
+    },
+    {
+      "path": "results/A123-clean/artifacts_manifest.json",
+      "files_checked": 38,
+      "issues": []
+    }
+  ],
+  "source_splits": [
+    {
+      "split": "train",
+      "rows": 1000,
+      "count_match": true,
+      "sha256_match": true
+    },
+    {
+      "split": "validation",
+      "rows": 150,
+      "count_match": true,
+      "sha256_match": true
+    },
+    {
+      "split": "test",
+      "rows": 200,
+      "count_match": true,
+      "sha256_match": true
+    }
+  ],
+  "teacher_datasets": [
+    {
+      "stage": "pilot",
+      "teacher": "A",
+      "raw_rows": 100,
+      "sft_rows": 100,
+      "expected_rows": 100,
+      "aligned": true,
+      "sft_matches_raw": true,
+      "working_copies_match": {
+        "teacher_A.jsonl": true,
+        "teacher_A.metrics.json": true,
+        "sft/teacher_A.jsonl": true
+      },
+      "archive_matches": true
+    },
+    {
+      "stage": "pilot",
+      "teacher": "B",
+      "raw_rows": 100,
+      "sft_rows": 100,
+      "expected_rows": 100,
+      "aligned": true,
+      "sft_matches_raw": true,
+      "working_copies_match": {
+        "teacher_B.jsonl": true,
+        "teacher_B.metrics.json": true,
+        "sft/teacher_B.jsonl": true
+      },
+      "archive_matches": true
+    },
+    {
+      "stage": "pilot",
+      "teacher": "C",
+      "raw_rows": 100,
+      "sft_rows": 100,
+      "expected_rows": 100,
+      "aligned": true,
+      "sft_matches_raw": true,
+      "working_copies_match": {
+        "teacher_C.jsonl": true,
+        "teacher_C.metrics.json": true,
+        "sft/teacher_C.jsonl": true
+      },
+      "archive_matches": true
+    },
+    {
+      "stage": "full",
+      "teacher": "A",
+      "raw_rows": 1000,
+      "sft_rows": 1000,
+      "expected_rows": 1000,
+      "aligned": true,
+      "sft_matches_raw": true,
+      "working_copies_match": {
+        "teacher_A.jsonl": true,
+        "teacher_A.metrics.json": true,
+        "sft/teacher_A.jsonl": true
+      },
+      "archive_matches": true
+    },
+    {
+      "stage": "full",
+      "teacher": "B",
+      "raw_rows": 1000,
+      "sft_rows": 1000,
+      "expected_rows": 1000,
+      "aligned": true,
+      "sft_matches_raw": true,
+      "working_copies_match": {
+        "teacher_B.jsonl": true,
+        "teacher_B.metrics.json": true,
+        "sft/teacher_B.jsonl": true
+      },
+      "archive_matches": true
+    },
+    {
+      "stage": "full",
+      "teacher": "C",
+      "raw_rows": 1000,
+      "sft_rows": 1000,
+      "expected_rows": 1000,
+      "aligned": true,
+      "sft_matches_raw": true,
+      "working_copies_match": {
+        "teacher_C.jsonl": true,
+        "teacher_C.metrics.json": true,
+        "sft/teacher_C.jsonl": true
+      },
+      "archive_matches": true
+    }
+  ],
+  "raw_cache_records_checked": 3000,
+  "raw_cache_issues": [],
+  "cleanA_training_receipt": {
+    "files_checked": 15,
+    "issues": []
+  },
+  "archive_coverage": [
+    {
+      "path": "runs/imports/A123-clean-test-results.zip",
+      "members": 8,
+      "published_by_sha256": 8,
+      "unmatched": []
+    },
+    {
+      "path": "runs/imports/A123-complete-results.zip",
+      "members": 47,
+      "published_by_sha256": 47,
+      "unmatched": []
+    },
+    {
+      "path": "runs/imports/improvement-text.zip",
+      "members": 53,
+      "published_by_sha256": 53,
+      "unmatched": []
+    },
+    {
+      "path": "runs/imports/improvement-weights.zip",
+      "members": 2,
+      "published_by_sha256": 2,
+      "unmatched": []
+    },
+    {
+      "path": "runs/imports/original-text.zip",
+      "members": 38,
+      "published_by_sha256": 38,
+      "unmatched": []
+    }
+  ],
+  "scope": "Snapshot before this audit publication; local temporary transfer files are not project deliverables."
+}
