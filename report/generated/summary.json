@@ -1,0 +1,172 @@
+{
+  "complete": true,
+  "teachers": [
+    {
+      "teacher": "A",
+      "n": 1000,
+      "correct": 358,
+      "accuracy": 0.358,
+      "invalid_format_rate": 0.501,
+      "mean_tokens": 130.896,
+      "generation_seconds": 6685.3923220002325
+    },
+    {
+      "teacher": "B",
+      "n": 1000,
+      "correct": 624,
+      "accuracy": 0.624,
+      "invalid_format_rate": 0.318,
+      "mean_tokens": 144.744,
+      "generation_seconds": 14045.204032599839
+    },
+    {
+      "teacher": "C",
+      "n": 1000,
+      "correct": 568,
+      "accuracy": 0.568,
+      "invalid_format_rate": 0.39,
+      "mean_tokens": 102.769,
+      "generation_seconds": 23258.81719839998
+    }
+  ],
+  "students": [
+    {
+      "run": "baseline",
+      "teacher": null,
+      "seed": null,
+      "n": 200,
+      "correct": 0,
+      "accuracy": 0.0,
+      "invalid_format_rate": 0.995,
+      "delta_pp": 0.0,
+      "train_seconds": null,
+      "peak_vram_gib": null,
+      "train_loss": null,
+      "validation_loss": null,
+      "adapter_sha256": null,
+      "source": "common evaluation (rescored)"
+    },
+    {
+      "run": "A42",
+      "teacher": "A",
+      "seed": 42,
+      "n": 200,
+      "correct": 46,
+      "accuracy": 0.23,
+      "invalid_format_rate": 0.51,
+      "delta_pp": 23.0,
+      "train_seconds": 468.97888741099996,
+      "peak_vram_gib": 5.313,
+      "train_loss": 0.231253372534873,
+      "validation_loss": 2.2396419048309326,
+      "adapter_sha256": "00a969400630c4e078112bf66888ea25fafd314911e22da087a14e3cbc8cb165",
+      "source": "common evaluation (rescored)"
+    },
+    {
+      "run": "A123",
+      "teacher": "A",
+      "seed": 123,
+      "n": 200,
+      "correct": 47,
+      "accuracy": 0.235,
+      "invalid_format_rate": 0.575,
+      "delta_pp": 23.5,
+      "train_seconds": 487.77793004200004,
+      "peak_vram_gib": 5.313,
+      "train_loss": 0.23137010953256062,
+      "validation_loss": 2.0453596115112305,
+      "adapter_sha256": "77baf85f4c4aad9bfdb778c972d7aaeea50e5b0249e9128c0ddb076b8831ccf6",
+      "source": "common evaluation (rescored)"
+    },
+    {
+      "run": "B42",
+      "teacher": "B",
+      "seed": 42,
+      "n": 200,
+      "correct": 74,
+      "accuracy": 0.37,
+      "invalid_format_rate": 0.365,
+      "delta_pp": 37.0,
+      "train_seconds": 538.607633394,
+      "peak_vram_gib": 5.313,
+      "train_loss": 0.23054022495708767,
+      "validation_loss": 2.8204269409179688,
+      "adapter_sha256": "309d536d5c0ba13ce378e71841c682970f3b71505165a7397d334a643b914c54",
+      "source": "common evaluation (rescored)"
+    },
+    {
+      "run": "B123",
+      "teacher": "B",
+      "seed": 123,
+      "n": 200,
+      "correct": 68,
+      "accuracy": 0.34,
+      "invalid_format_rate": 0.38,
+      "delta_pp": 34.0,
+      "train_seconds": 1357.2925201999997,
+      "peak_vram_gib": 5.317,
+      "train_loss": 0.22935656221613052,
+      "validation_loss": 2.958254337310791,
+      "adapter_sha256": "a232400833c95577c6aaba379859bf08e7aaa117cd5f55d77e1f4c0caff8c409",
+      "source": "common evaluation (rescored)"
+    },
+    {
+      "run": "C42",
+      "teacher": "C",
+      "seed": 42,
+      "n": 200,
+      "correct": 71,
+      "accuracy": 0.355,
+      "invalid_format_rate": 0.23,
+      "delta_pp": 35.5,
+      "train_seconds": 487.3072149079999,
+      "peak_vram_gib": 5.323,
+      "train_loss": 0.24594487486377595,
+      "validation_loss": 2.2762935161590576,
+      "adapter_sha256": "354b46654aa7a7f14104ffb9c6c30d8cc0e9ac002cfb99be38527b1213fe45a8",
+      "source": "common evaluation (rescored)"
+    },
+    {
+      "run": "C123",
+      "teacher": "C",
+      "seed": 123,
+      "n": 200,
+      "correct": 67,
+      "accuracy": 0.335,
+      "invalid_format_rate": 0.25,
+      "delta_pp": 33.5,
+      "train_seconds": 419.912801339,
+      "peak_vram_gib": 5.325,
+      "train_loss": 0.2451382695091149,
+      "validation_loss": 2.3743090629577637,
+      "adapter_sha256": "0cb7a59d7d7183e6670a8e99b46a2901994e6399b36eda7850413ddfc48be342",
+      "source": "common evaluation (rescored)"
+    }
+  ],
+  "groups": [
+    {
+      "teacher": "A",
+      "n": 2,
+      "mean": 0.23249999999999998,
+      "sd": 0.003535533905932721,
+      "minimum": 0.23,
+      "maximum": 0.235
+    },
+    {
+      "teacher": "B",
+      "n": 2,
+      "mean": 0.355,
+      "sd": 0.021213203435596406,
+      "minimum": 0.34,
+      "maximum": 0.37
+    },
+    {
+      "teacher": "C",
+      "n": 2,
+      "mean": 0.345,
+      "sd": 0.014142135623730923,
+      "minimum": 0.335,
+      "maximum": 0.355
+    }
+  ]
+}

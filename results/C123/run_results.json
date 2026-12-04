@@ -1,0 +1,16 @@
+{
+    "epoch": 2.0,
+    "eval_loss": 2.3743090629577637,
+    "eval_runtime": 9.0506,
+    "eval_samples_per_second": 16.573,
+    "eval_steps_per_second": 8.287,
+    "peak_cuda_memory_allocated_bytes": 5718071296,
+    "total_flos": 1130993363509248.0,
+    "train_loss": 0.2451382695091149,
+    "train_runtime": 419.3803,
+    "train_samples": 1000,
+    "train_samples_per_second": 4.769,
+    "train_steps_per_second": 0.3,
+    "train_time_seconds": 419.912801339,
+    "validation_samples": 150
+}
