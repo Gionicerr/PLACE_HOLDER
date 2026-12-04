@@ -1,0 +1,54 @@
+{
+  "stage": "full",
+  "dataset_sha256": {
+    "A": "7ce0b44765bc598887f64a79b0a92c6fe8574212aad4d058cb86fc17c88c331e",
+    "B": "df52c93bfbed4a93d4eec55b6a18c60713b025fa9146e615d0076c4a1df3ab8d",
+    "C": "909b593992918335bc62d7c12eabe841ee3da56b9300048dbde05d8660eee938"
+  },
+  "splits": {
+    "train": {
+      "count": 1000,
+      "sha256": "9ccdd23c6ca96c67c9afbeb18f6b3cd0ec042da875b089dc55773f0df5df69da"
+    },
+    "validation": {
+      "count": 150,
+      "sha256": "335de84f2e6804b806bf2e92dbd0fe07effdaeeac0b35454cbc0df510592b797"
+    },
+    "test": {
+      "count": 200,
+      "sha256": "d615995981e42a14e132cba14974637668c6344a356fee953584b658225fe138"
+    }
+  },
+  "train_script_sha256": "e415a68ec2c54ca0e5dbce832afd5088130c50efb43f1530971a1fd872374dee",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "/content/member06/train.py",
+    "--train-file",
+    "/content/member06/data/teachers/full/sft/teacher_C.jsonl",
+    "--validation-file",
+    "/content/member06/results/C123/validation.jsonl",
+    "--output-dir",
+    "/content/member06/results/C123/train_output",
+    "--model",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "--revision",
+    "7ae557604adf67be50417f59c2c2f167def9a775",
+    "--seed",
+    "123",
+    "--max-length",
+    "512",
+    "--epochs",
+    "2",
+    "--batch-size",
+    "2",
+    "--gradient-accumulation-steps",
+    "8",
+    "--learning-rate",
+    "0.0002",
+    "--lora-rank",
+    "8",
+    "--lora-alpha",
+    "16"
+  ]
+}

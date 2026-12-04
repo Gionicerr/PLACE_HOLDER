@@ -1,0 +1,230 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,polyglossia,geometry,booktabs,tabularx,array,amsmath,pgfplots,hyperref,setspace}
+\setdefaultlanguage{russian}\setotherlanguage{english}
+\setmainfont{Liberation Serif}\setsansfont{Liberation Sans}\setmonofont{DejaVu Sans Mono}
+\geometry{left=27mm,right=20mm,top=20mm,bottom=20mm}
+\hypersetup{hidelinks}\urlstyle{same}\pgfplotsset{compat=1.18}
+\definecolor{bluechart}{HTML}{47769A}\definecolor{graychart}{HTML}{9AA5AE}
+\setlength{\parindent}{1.25cm}\setlength{\parskip}{3pt}\setstretch{1.06}\setlength{\emergencystretch}{2em}
+\newcommand{\figcap}[1]{\par\smallskip{\small Рисунок #1}\par}
+\newcommand{\tabcap}[1]{\par\smallskip{\small Таблица #1}\par\smallskip}
+\begin{document}
+\begin{titlepage}
+\centering
+{\large Министерство науки и высшего образования Российской Федерации\par}
+\vspace{7mm}
+{\large Федеральное государственное автономное образовательное учреждение высшего образования\par}
+\vspace{3mm}
+{\large\bfseries Национальный исследовательский ядерный университет «МИФИ»\par}
+\vfill
+{\LARGE\bfseries ОТЧЁТ\par}
+\vspace{3mm}
+{\Large по проектной практике\par}
+\vspace{9mm}
+{\Large\bfseries Влияние Teacher Model на качество Synthetic Data и результаты дообучения Student Model\par}
+\vfill
+\begin{flushright}
+\begin{minipage}{0.54\textwidth}
+\textbf{Выполнили:} студенты группы Б25-517\\[3mm]
+Мазаев Иван\\
+Ковалева Дарья\\
+Дерезюк Таисия\\
+Шкляр Борис\\
+Кряжев Артем\\
+Пак Евгений
+\end{minipage}
+\end{flushright}
+\vfill
+{Москва, 2026 г.\par}
+\end{titlepage}
+\setcounter{page}{2}
+\section{Исследовательский вопрос и гипотеза}
+При обучении языковых моделей синтетическими данными называют, в частности, ответы, сгенерированные другой моделью. В настоящей работе модель-учитель (Teacher Model) решает математические задачи, а компактная модель-ученик (Student Model) дообучается на полученных парах «запрос — ответ». Цель работы — измерить, насколько качество таких ответов связано с результатом дообучения.
+
+\textbf{Исследовательский вопрос:} как выбор Teacher Model при одинаковых запросах, объёме данных, исходной Student и параметрах SFT влияет на корректность синтетических ответов и точность Student на независимой от обучения тестовой выборке?
+
+\textbf{Гипотеза:} более качественные ответы Teacher в среднем приводят к лучшему результату Student, однако улучшение не обязательно пропорционально размеру Teacher.
+
+\textbf{Baseline:} исходная Qwen2.5-0.5B-Instruct без LoRA-адаптера. Изменяемый фактор — Teacher; для каждой Teacher выполнены два независимых запуска с seed 42 и 123. Размеры моделей, схема эксперимента и критерии оценки заданы техническим заданием команды [1].
+
+\section{Данные и модели}
+В качестве источника данных использован датасет GSM8K (Grade School Math 8K) от OpenAI [4], содержащий англоязычные арифметические текстовые задачи. Экспериментальная выборка включает 1350 задач: 1000 обучающих, 150 валидационных и 200 тестовых. Разбиения зафиксированы до генерации ответов. Проверены контрольные суммы SHA-256, уникальность ID и отсутствие точных дубликатов текстов внутри выборок и между ними. Тестовые задачи не входят в обучение.
+
+\noindent Исходный датасет: \url{https://huggingface.co/datasets/openai/gsm8k}.\\
+Подготовленные данные: \url{https://github.com/Gionicerr/PLACE_HOLDER/tree/main/data}.
+
+\begin{center}
+\tabcap{1 — Модели и экспериментальная матрица}
+\begin{tabular}{llll}\toprule
+Teacher & Модель & Запуск 1 & Запуск 2\\\midrule
+A & Qwen2.5-1.5B-Instruct & A42 & A123\\
+B & Qwen2.5-3B-Instruct & B42 & B123\\
+C & Qwen2.5-7B-Instruct & C42 & C123\\\bottomrule
+\end{tabular}
+\end{center}
+Все Teacher использовались в формате GGUF с квантованием Q4\_K\_M. Student — одна и та же исходная модель Qwen2.5-0.5B-Instruct, ревизия:\newline\texttt{7ae557604adf67be50417f59c2c2f167def9a775}. Каждый адаптер обучался независимо; объединение весов не выполнялось.
+
+\newpage
+\section{Методика эксперимента}
+\textbf{Генерация.} Все три Teacher получают одинаковые 1000 запросов с инструкцией показать короткое решение и завершить ответ отдельной строкой \texttt{\#\#\#\# число}. Используются ChatML, жадное декодирование и ограничение 192 новых токена. Эталонное число применяется после генерации. Для SFT сохраняются непустые ответы, включая неверные и не соответствующие формату; при пустом ответе задача исключается у всех Teacher. Фактически все три набора содержат одинаковые 1000 ID в одном порядке.
+
+\textbf{Дообучение.} SFT (supervised fine-tuning) — дообучение Student на ответах Teacher; loss рассчитывается только по токенам ответа ассистента, а не по пользовательскому запросу. LoRA (low-rank adaptation) фиксирует исходные веса и обучает низкоранговые добавки к линейным слоям. Общие параметры, подтверждённые конфигурациями шести запусков:
+\begin{center}
+\begin{tabular}{ll}\toprule
+Параметр & Значение\\\midrule
+LoRA rank / alpha & 8 / 16; все линейные слои\\
+Learning rate & $2\cdot10^{-4}$\\
+Эпохи / max length & 2 / 512 токенов\\
+Micro-batch / накопление градиентов & 2 / 8 (эффективный batch 16)\\
+Seed & 42, 123\\\bottomrule
+\end{tabular}
+\end{center}
+Для обучения и оценки использован оригинальный tokenizer модели Qwen2.5-0.5B-Instruct той же ревизии. Входные последовательности формируются по соответствующему chat template (при оценке шаблон сверяется с протоколом). Максимальная длина при обучении — 512 токенов. Валидационный loss рассчитан по ответам с эталонным числом. В единой оценке после обучения используются одна Tesla T4, FP32, batch 8, greedy и лимит 192 новых токена. Baseline и шесть адаптеров решают одни и те же 200 задач [2, 3].
+
+\textbf{Метрики.} Ответ корректен, если его последняя строка содержит единственный допустимый маркер \texttt{\#\#\#\#} с числом, совпадающим с эталоном. Пусть $N$ — число задач, $N_c$ — число верных ответов, $N_f$ — число ответов, не прошедших проверку формата. Тогда
+\[
+\mathrm{Accuracy}=\frac{N_c}{N}\cdot100\%,\qquad
+\mathrm{Invalid}=\frac{N_f}{N}\cdot100\%.
+\]
+Прирост к baseline: $\Delta=\mathrm{Accuracy}_{\text{Student}}-\mathrm{Accuracy}_{\text{baseline}}$ в процентных пунктах. Ошибки формата входят в знаменатель accuracy. Также анализируются длина ответа Teacher, время SFT и пиковая выделенная CUDA-память (в ГиБ). Для каждой Teacher рассчитываются средняя точность двух Student и выборочное стандартное отклонение.
+
+\newpage
+\section{Результаты исследования}
+\subsection{Качество синтетических данных}
+\begin{center}
+\tabcap{2 — Метрики Teacher на 1000 обучающих задачах}
+\begin{tabular}{lrrrr}\toprule
+Teacher & Верно & Accuracy, \% & Invalid, \% & Токены, ср.\\\midrule
+A & 358 & 35,8 & 50,1 & 130,9\\
+B & 624 & 62,4 & 31,8 & 144,7\\
+C & 568 & 56,8 & 39,0 & 102,8\\\bottomrule
+\end{tabular}
+\end{center}
+Teacher B показала наибольшую строгую точность (62,4\%), опередив Teacher C на 5,6 п.~п. и Teacher A на 26,6 п.~п. Следовательно, в выбранном режиме генерации размер Teacher не гарантирует повышения качества. Ответы B в среднем длиннее ответов C; это описательная характеристика, а не доказанная причина различий.
+\subsection{Точность Student после дообучения}
+\begin{center}
+\tabcap{3 — Единая оценка на 200 тестовых задачах}
+\begin{tabular}{lrrrr}\toprule
+Запуск & Верно & Accuracy, \% & Invalid, \% & $\Delta$, п.~п.\\\midrule
+Baseline & 0 & 0,0 & 99,5 & 0,0\\
+A42 & 46 & 23,0 & 51,0 & 23,0\\
+A123 & 47 & 23,5 & 57,5 & 23,5\\
+B42 & 74 & 37,0 & 36,5 & 37,0\\
+B123 & 68 & 34,0 & 38,0 & 34,0\\
+C42 & 71 & 35,5 & 23,0 & 35,5\\
+C123 & 67 & 33,5 & 25,0 & 33,5\\\bottomrule
+\end{tabular}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=56mm,ybar,bar width=12pt,ymin=0,ymax=45,ytick={0,10,20,30,40},ylabel={Accuracy, \%},symbolic x coords={Base,A42,A123,B42,B123,C42,C123},xtick=data,xticklabels={Baseline,A42,A123,B42,B123,C42,C123},nodes near coords, nodes near coords style={font=\footnotesize},every axis plot/.append style={fill=bluechart,draw=none},axis lines*=left,ymajorgrids,grid style={gray!20},enlarge x limits=0.1,tick label style={font=\small}]
+\addplot[fill=bluechart,draw=none] coordinates {(Base,0) (A42,23) (A123,23.5) (B42,37) (B123,34) (C42,35.5) (C123,33.5)};
+\end{axis}
+\end{tikzpicture}
+\figcap{1 — Строгая точность исходной Student и шести адаптеров}
+\end{center}
+Все шесть адаптеров превзошли baseline. Максимальная точность получена для B42: 74 верных ответа из 200 (37,0\%).
+
+\newpage
+\subsection{Сопоставление Teacher и Student}
+\begin{center}
+\tabcap{4 — Среднее и разброс по двум seed}
+\begin{tabular}{lrrr}\toprule
+Teacher & Accuracy Teacher, \% & Среднее Student, \% & SD, п.~п.\\\midrule
+A & 35,8 & 23,25 & 0,35\\
+B & 62,4 & 35,50 & 2,12\\
+C & 56,8 & 34,50 & 1,41\\\bottomrule
+\end{tabular}
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=57mm,ybar,bar width=15pt,ymin=0,ymax=75,ytick={0,20,40,60},ylabel={Accuracy, \%},symbolic x coords={A,B,C},xtick=data,legend style={at={(0.5,1.04)},anchor=south,legend columns=2,font=\small,draw=none},axis lines*=left,ymajorgrids,grid style={gray!20},enlarge x limits=.25,nodes near coords,nodes near coords style={font=\footnotesize}]
+\addplot[fill=graychart,draw=none] coordinates {(A,35.8) (B,62.4) (C,56.8)};
+\addplot[fill=bluechart,draw=none] coordinates {(A,23.25) (B,35.5) (C,34.5)};
+\legend{Teacher,Student (среднее)}
+\end{axis}
+\end{tikzpicture}
+\figcap{2 — Связь точности Teacher и средней точности Student}
+\end{center}
+Порядок моделей по качеству Teacher и средней точности Student совпал: B, C, A. Разница между Student групп B и C составила только 1 п.~п.; между B и A — 12,25 п.~п. При двух seed это описательный результат, не доказательство статистической значимости.
+\subsection{Вычислительные затраты}
+\begin{center}
+\tabcap{5 — Время SFT и пиковая выделенная CUDA-память}
+\begin{minipage}[c]{0.54\linewidth}\centering\small
+\begin{tabular}{lrrl}\toprule
+Запуск & Время, с & ГиБ & GPU\\\midrule
+A42 & 469,0 & 5,313 & Tesla T4\\
+A123 & 487,8 & 5,313 & Tesla T4\\
+B42 & 538,6 & 5,313 & Tesla T4\\
+B123 & 1357,3 & 5,317 & RTX 5060\\
+C42 & 487,3 & 5,323 & Tesla T4\\
+C123 & 419,9 & 5,325 & Tesla T4\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=49mm,xbar,bar width=5pt,xmin=0,xmax=1500,xtick={0,500,1000,1500},xlabel={Время, с},symbolic y coords={C123,C42,B123,B42,A123,A42},ytick=data,axis lines*=left,xmajorgrids,grid style={gray!20},tick label style={font=\scriptsize},label style={font=\scriptsize},enlarge y limits=.12]
+\addplot[fill=bluechart,draw=none] coordinates {(419.9,C123) (487.3,C42) (1357.3,B123) (538.6,B42) (487.8,A123) (469,A42)};
+\end{axis}
+\end{tikzpicture}
+\figcap{3 — Время SFT}
+\end{minipage}
+\end{center}
+Генерация 1000 ответов Teacher заняла соответственно 6685,4; 14045,2 и 23258,8 с для A, B и C. Время зависит от оборудования и условий запуска; его нельзя считать изолированным эффектом выбора Teacher. Память всех шести SFT близка к 5,3 ГиБ (не полная память процесса).
+
+Teacher B обеспечила наибольшую среднюю точность Student (35,5\%) при меньших наблюдаемых затратах на генерацию (3,90 ч), чем Teacher C (34,5\%; 6,46 ч). Teacher A потребовала меньше времени (1,86 ч), но существенно уступила по качеству (23,25\%). Сравнение времени носит описательный характер и зависит от оборудования и условий выполнения.
+
+\newpage
+\section{Анализ ошибок и выводы}
+Accuracy baseline равна 0\%: 199 из 200 ответов нарушают формат. Прирост после SFT отражает и численную корректность, и соблюдение формата. В C123 на задаче \texttt{test\_0000} модель получила текущий возраст 99, но не прибавила 10 (эталон 109); на \texttt{test\_0028} выдала \texttt{\#\#\#\#9.00} без обязательного пробела (эталон 1). В C123 67 верных ответов, 83 численные ошибки при допустимом формате и 50 ошибок формата.
+
+\subsection{Динамика функции потерь и переобучение}
+\begin{center}
+\tabcap{6 — Train loss по эпохам и итоговый Validation loss}
+\small
+\begin{tabular}{lrrrr}\toprule
+Запуск & Train, эпоха 1 & Train, эпоха 2 & Train, итог & Validation, итог\\\midrule
+A42 & 0,2693 & 0,1932 & 0,2313 & 2,2396\\
+A123 & 0,2694 & 0,1933 & 0,2314 & 2,0454\\
+B42 & 0,2658 & 0,1952 & 0,2305 & 2,8204\\
+B123 & 0,2654 & 0,1934 & 0,2294 & 2,9583\\
+C42 & 0,2818 & 0,2101 & 0,2459 & 2,2763\\
+C123 & 0,2819 & 0,2083 & 0,2451 & 2,3743\\
+\bottomrule
+\end{tabular}
+\end{center}
+Средние Train loss рассчитаны по 63 значениям на эпоху из \texttt{trainer\_state.json}. Во всех запусках Train loss снижается. Validation loss выше, но целевые ответы при обучении синтетические, а при валидации содержат эталонное число. Различие не доказывает переобучение. Промежуточная валидация отключена: Validation loss измерен лишь после второй эпохи. Поэтому подтвердить или исключить переобучение нельзя; для диагностики нужны измерения после каждой эпохи на неизменной выборке.
+
+\textbf{Ограничения.} Выводы ограничены GSM8K, лимитом 192 токена, семейством моделей и квантованием Teacher. Не исключено присутствие GSM8K в предобучении. Тест ранее использовался командой и не является новой контрольной выборкой. Двух seed недостаточно для сильных статистических выводов. Включён исходный B42, не повторный; verifiedMix исключён из-за изменения состава и фильтрации данных.
+
+\subsection{Выводы}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item Выбор Teacher Model связан с качеством синтетических данных и результатами дообучения Student при фиксированных параметрах эксперимента.
+\item Teacher B (Qwen2.5-3B-Instruct) показала максимальную строгую точность синтетических ответов — 62,4\%; обученные на её данных Student достигли средней точности 35,5\%.
+\item Увеличение размера Teacher Model не гарантирует повышения качества: Teacher C с 7 млрд параметров уступила Teacher B с 3 млрд параметров.
+\item Все шесть дообученных Student превзошли baseline по строгой точности. Прирост отражает как математическую корректность, так и соблюдение формата ответа.
+\item Исходная гипотеза получила описательное подтверждение. Для статистически обоснованных выводов нужны дополнительные запуски, новая тестовая выборка и отдельная оценка численной корректности.
+\end{enumerate}
+\newpage
+\section{Воспроизводимость и вклад команды}
+Разбиения и генерация фиксируются в \texttt{configs/teachers.json}, обучение — в \texttt{train.py}, проверка — в \texttt{protocol.py} и \texttt{evaluate.py}. Последний скрипт содержится в архиве ветки \texttt{member-04} и приложен к комплекту отчёта; его наличие в актуальной основной ветке не подтверждено. Сохранены шесть адаптеров, конфигурации, логи и 1400 тестовых предсказаний; для C123 в Colab зафиксированы 1000 train, 150 validation, seed 123, две эпохи, train loss 0,2451 и validation loss 2,3743. Версии среды обучения по конфигурациям: PyTorch 2.7.1, Transformers 4.53.3, PEFT 0.16.0, Accelerate 1.8.1 (у B123 PyTorch с CUDA 12.8). В сохранённом протоколе общей оценки указаны те же версии; отдельные запуски оценки могли выполняться в других средах.
+
+В рамках проекта выполнено шесть отдельных экспериментов дообучения Student. Распределение зон ответственности и вклад участников представлены в таблице 7.
+\begin{center}
+\tabcap{7 — Индивидуальный вклад участников}
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{30mm}c>{\raggedright\arraybackslash}X@{}}\toprule
+\shortstack{№\\участника} & ФИО & Эксперимент & Зона ответственности и вклад в проект\\\midrule
+1 & Ковалева Дарья & A42 & Подготовка датасета GSM8K, разделение на train, validation и test, проверка данных на дубликаты, оценка модели A42.\\\addlinespace
+2 & Шкляр Борис & A123 & Генерация синтетических данных с использованием Teacher Models, проверка качества сгенерированных ответов.\\\addlinespace
+3 & Пак Евгений & B42 & Разработка общего кода дообучения Student Model с использованием SFT и LoRA.\\\addlinespace
+4 & Мазаев Иван & B123 & Разработка методики оценки моделей, расчёт метрик качества и сравнение с baseline.\\\addlinespace
+5 & Дерезюк Таисия & C42 & Агрегация результатов экспериментов, сравнительный анализ метрик, построение таблиц и графиков.\\\addlinespace
+6 & Кряжев Артем & C123 & Интеграция результатов исследования, систематизация материалов проекта и подготовка итогового отчёта.\\\bottomrule
+\end{tabularx}}
+\end{center}
+\par\smallskip
+\noindent\textbf{Источники и материалы проекта}
+\begin{enumerate}\small\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item Техническое задание команды, версия 1.0, ноябрь 2026 г.
+\item Репозиторий проекта: \url{https://github.com/Gionicerr/PLACE_HOLDER}.
+\item Карточка исходной Student: \url{https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct}.
+\item OpenAI. GSM8K: \url{https://huggingface.co/datasets/openai/gsm8k}.
+\end{enumerate}
+\end{document}
